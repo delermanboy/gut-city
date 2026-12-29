@@ -2,9 +2,9 @@
 
 **肠道微生态剧情游戏 · Godot 4.7 · 开发中**
 
-[![菌城夜景、配餐与三桥调度的宣传片节选](gallery/teaser.gif)](https://github.com/delermanboy/gut-city/blob/main/gallery/gut-city.mp4)
+[![菌城夜景、配餐与三桥调度的宣传片节选](gallery/teaser.gif)](https://delermanboy.github.io/gut-city/)
 
-**[下载 Windows x64 试玩版](https://github.com/delermanboy/gut-city/releases/download/v0.1.0-preview/GutCity-Windows-x64.zip)**　·　[观看 27 秒宣传片](https://github.com/delermanboy/gut-city/blob/main/gallery/gut-city.mp4)　·　[版本说明与校验值](https://github.com/delermanboy/gut-city/releases/tag/v0.1.0-preview)
+**[下载 Windows x64 试玩版](https://github.com/delermanboy/gut-city/releases/download/v0.1.0-preview/GutCity-Windows-x64.zip)**　·　[在线播放 27 秒宣传片](https://delermanboy.github.io/gut-city/)　·　[版本说明与校验值](https://github.com/delermanboy/gut-city/releases/tag/v0.1.0-preview)
 
 你是丁丁，一株住在肠道里的丁酸菌。城里下起了油雨，手里只有三张食物牌。先投哪一张，才能让城里的灯继续亮着？
 
