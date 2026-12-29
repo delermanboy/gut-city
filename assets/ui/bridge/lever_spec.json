@@ -1,0 +1,30 @@
+{
+ "canvas": [
+  455,
+  480
+ ],
+ "draw_arm_at": [
+  100,
+  50
+ ],
+ "draw_base_at": [
+  100,
+  200
+ ],
+ "pivot": [
+  264,
+  176
+ ],
+ "angles": {
+  "up": 0,
+  "mid": 20,
+  "down": 38
+ },
+ "cut_y": 150,
+ "cap": [
+  164,
+  126,
+  26
+ ],
+ "rule": "\u5148\u7528 PIVOT \u65cb arm\uff0c\u518d\u628a base \u76d6\u4e0a\u53bb\uff1bbase \u9876\u8fb9 y=150 \u5728\u753b\u5e03 y=200"
+}
