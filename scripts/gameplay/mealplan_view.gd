@@ -608,7 +608,7 @@ func _stamp_text(parent: Control, text: String, box: Rect2, px: int, color: Colo
 	var p := Vector2(box.position.x + (box.size.x - tw) * 0.5,
 		box.position.y + (box.size.y - (asc + desc)) * 0.5)
 	# 同样收成**一个 Label**（原来三层叠：暗边 + 亮边 + 字面，门禁按最暗那层判红）。
-	# 压印的读法保住：暗边压进 Label 自己的投影（+1y），分离靠 1px 描边。
+	# 压印的读法保住：暗边压进 Label 自己的投影（+1y），小字只保留阴影。
 	var l := Label.new()
 	l.text = text
 	l.position = p
@@ -619,8 +619,6 @@ func _stamp_text(parent: Control, text: String, box: Rect2, px: int, color: Colo
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.78))
 	l.add_theme_constant_override("shadow_offset_x", 0)
 	l.add_theme_constant_override("shadow_offset_y", 1)
-	l.add_theme_constant_override("outline_size", OUTLINE_W)
-	l.add_theme_color_override("font_outline_color", OUTLINE)
 	parent.add_child(l)
 
 

@@ -149,7 +149,7 @@ layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 scale = Vector2(0.6666667, 0.6666667)
-mouse_filter = 1
+mouse_filter = 2
 
 [node name="VBox" type="Control" parent="Panel"]
 layout_mode = 1

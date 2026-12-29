@@ -2,19 +2,32 @@
 
 **肠道微生态剧情游戏 · Godot 4.7 · 开发中**
 
-![菌邻城下 · 进入菌城](gallery/title.png)
+[![菌城夜景、配餐与三桥调度的宣传片节选](gallery/teaser.gif)](https://github.com/delermanboy/gut-city/blob/main/gallery/gut-city.mp4)
+
+**[下载 Windows x64 试玩版](https://github.com/delermanboy/gut-city/releases/download/v0.1.0-preview/GutCity-Windows-x64.zip)**　·　[观看 27 秒宣传片](https://github.com/delermanboy/gut-city/blob/main/gallery/gut-city.mp4)　·　[版本说明与校验值](https://github.com/delermanboy/gut-city/releases/tag/v0.1.0-preview)
 
 你是丁丁，一株住在肠道里的丁酸菌。城里下起了油雨，手里只有三张食物牌。先投哪一张，才能让城里的灯继续亮着？
 
 ## 第一次进城
 
-在标题页选择 **体验**，用约三分钟玩一段「油雨一夜」。点按鼠标或空格推进对话，遇到分支时点选答案。到了配餐台，选择食物牌，观察每回合的产出和城市变化。
+下载后解压，运行 `GutCity-Windows-x64.exe`。在标题页选择 **体验**，用约三分钟玩一段「油雨一夜」。点按鼠标或空格推进对话，遇到分支时点选答案。到了配餐台，选择食物牌，观察每回合的产出和城市变化。
 
 | 夜市里的选择 | 配餐台 |
 | :---: | :---: |
 | ![夜市剧情分支](gallery/choice.png) | ![三张食物牌与回合结算](gallery/meal.png) |
 
-完整版剧情从 **开始** 进入。第一章「油雨」围绕配餐展开，第二章「城墙与巡逻队」要把有限的材料分给三座桥，第三章「洪水」则要在冲击过后重建菌城。标题页的 **菌群构筑** 还可以单独试玩。
+主线剧情从 **开始** 进入。第一章「油雨」围绕配餐展开，第二章「城墙与巡逻队」要把有限的材料分给三座桥，第三章「洪水」则要在冲击过后重建菌城。标题页的 **菌群构筑** 还可以单独试玩。
+
+<details>
+<summary>展开查看标题画面、序章与菌群构筑实机截图</summary>
+
+![标题页](gallery/title.png)
+
+| 序章 | 菌群构筑 |
+| :---: | :---: |
+| ![夜晚的书桌](gallery/story.png) | ![菌群构筑的手牌与回合](gallery/colony.png) |
+
+</details>
 
 ## 从源码运行
 
@@ -28,7 +41,7 @@ godot --path .
 ~~~
 
 - [章节与分支](data/chapter1.json) · [对话系统](scripts/dialogue) · [玩法逻辑](scripts/gameplay) · [场景](scenes)
-- 已知问题包括菌群构筑页的返回按钮可能失效，部分界面的文字对比度和点击范围仍在调整。遇到无法返回的情况，可退出后重新启动。
+- 本次修复了菌群构筑页的返回按钮，简化了配餐台的文字描边。部分界面的点击范围与章节衔接尚未全面验证。
 - 这是开发中的科普作品。游戏数值和结局为叙事设计，不构成医疗建议。
 
 ## 制作与素材
