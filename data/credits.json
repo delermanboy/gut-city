@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "title": "菌邻城下",
+  "studio": "炎途有光studio",
+  "opening": {
+    "small": "STAFF",
+    "title": "菌邻城下",
+    "subtitle": "制 作 人 员",
+    "game_by": "A GAME BY",
+    "studio": "炎途有光studio",
+    "greeting": "感谢游玩"
+  },
+  "sections": [
+    {
+      "header": "制作",
+      "items": [
+        {
+          "role": "制作人",
+          "name": "奚怀志"
+        },
+        {
+          "role": "游戏设计",
+          "name": "李俊毅"
+        },
+        {
+          "role": "编剧 / 文案",
+          "name": "车新钰涵"
+        },
+        {
+          "role": "关卡设计",
+          "name": "黄焱嘉"
+        }
+      ]
+    },
+    {
+      "header": "美术",
+      "items": [
+        {
+          "role": "美术总监",
+          "name": "顾欣怡"
+        },
+        {
+          "role": "角色与场景美术",
+          "name": "deepseek-V4.1-flash-1017"
+        },
+        {
+          "role": "UI 设计",
+          "name": "GLM-5.3-flash"
+        },
+        {
+          "role": "动画与特效",
+          "name": "GLM-5.3-flash"
+        }
+      ]
+    },
+    {
+      "header": "程序",
+      "items": [
+        {
+          "role": "主程序",
+          "name": "deepseek-V4.1-flash-1017"
+        },
+        {
+          "role": "程序开发",
+          "name": "deepseek-V4.1-flash-1017"
+        }
+      ]
+    },
+    {
+      "header": "声音",
+      "items": [
+        {
+          "role": "音乐",
+          "name": "项目自制合成配乐"
+        },
+        {
+          "role": "音效",
+          "name": "Voltiment555（OpenGameArt.org · CC0）"
+        },
+        {
+          "role": "配音",
+          "name": "minimax-tts"
+        }
+      ]
+    },
+    {
+      "header": "支持与致谢",
+      "items": [
+        {
+          "role": "测试",
+          "name": "李哲宇"
+        },
+        {
+          "role": "发行支持",
+          "name": "炎途有光科普团队"
+        },
+        {
+          "role": "特别鸣谢",
+          "name": "杭州深度求索人工智能基础技术研究有限公司　梁文峰先生"
+        },
+        {
+          "role": "特别鸣谢",
+          "name": "北京智谱华章科技股份有限公司　唐杰先生"
+        }
+      ]
+    }
+  ],
+  "closing": [
+    "感谢每一位测试、反馈和陪伴我们的玩家。",
+    "故事会暂告一段落，但属于你的冒险仍将继续。"
+  ],
+  "end_card": {
+    "title": "菌邻城下",
+    "line": "感谢游玩",
+    "copyright": "© 2026 炎途有光studio　保留所有权利"
+  },
+  "counts": {
+    "sections": 5,
+    "items": 17,
+    "closing_lines": 2
+  }
+}

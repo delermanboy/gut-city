@@ -1,0 +1,185 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/menu_button.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/paper_noise.png" id="2_grain"]
+
+[sub_resource type="Shader" id="Shader_menu"]
+code = "shader_type canvas_item;
+
+uniform vec2 rect_size = vec2(360.0, 64.0);
+uniform float radius = 8.0;
+uniform float hover = 0.0;
+uniform float selected = 0.0;
+uniform float pressing = 0.0;
+uniform float disabled = 0.0;
+uniform float bar_alpha = 0.12;
+uniform float icon_shift = 0.0;
+uniform vec3 bar_color = vec3(0.373, 0.890, 0.753);
+uniform sampler2D plate_tex : source_color, hint_default_white;
+uniform float plate_amount : hint_range(0.0, 1.0) = 0.25;
+
+float sd_rr(vec2 p, vec2 b, float r) {
+	vec2 q = abs(p) - b + vec2(r);
+	return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+}
+
+void fragment() {
+	vec2 hs = rect_size * 0.5;
+	vec2 p = (UV - 0.5) * rect_size;
+	float d = sd_rr(p, hs - vec2(1.0), radius);
+	float shape = smoothstep(0.8, -0.8, d);
+	vec3 top = vec3(0.078, 0.133, 0.157);
+	vec3 bot = vec3(0.027, 0.055, 0.071);
+	vec3 col = mix(top, bot, smoothstep(0.0, 1.0, UV.y));
+	// 木纹材质层：乘在渐变底之上，描边/受光线/内阴影/颗粒仍在它上层
+		vec3 plate = texture(plate_tex, UV).rgb;
+		col = mix(col, col * (plate * 1.8), plate_amount);
+		col *= 1.0 + hover * 0.06;
+	col *= 1.0 - pressing * 0.10;
+	col += vec3(0.10, 0.06, 0.02) * selected * 0.06;
+	float top_line = (1.0 - smoothstep(0.0, 2.4, (1.0 - UV.y) * rect_size.y))
+	               * (1.0 - smoothstep(0.58, 0.62, UV.x)) * (1.0 - pressing);
+	col += vec3(1.0) * top_line * 0.11;
+	float inner = smoothstep(1.8, 0.4, abs(d + 1.0));
+	col = mix(col, vec3(1.0), inner * 0.07);
+	float bottom_in = smoothstep(rect_size.y - 8.0, rect_size.y, UV.y * rect_size.y);
+	col = mix(col, vec3(0.0), bottom_in * 0.30);
+	float edge = smoothstep(1.3, 0.0, abs(d));
+	vec3 edge_col = mix(vec3(0.745, 0.902, 0.941), vec3(0.373, 0.890, 0.753), hover * 0.9);
+	float edge_a = mix(0.12, 0.55, hover);
+	col = mix(col, edge_col, clamp(edge * edge_a * 4.0, 0.0, 1.0));
+	float bar_x = step(1.0 / rect_size.x, UV.x) * step(UV.x, 4.0 / rect_size.x);
+	float bar_y = step(8.0 / rect_size.y, UV.y) * step(UV.y, 1.0 - 8.0 / rect_size.y);
+	float bar_inside = smoothstep(-1.5, -2.5, d);
+	float bar = bar_x * bar_y * bar_inside;
+	col = mix(col, bar_color, bar * bar_alpha);
+	float luma = dot(col, vec3(0.299, 0.587, 0.114));
+	col = mix(col, vec3(luma), disabled * 0.7);
+	float base_a = mix(0.80, 0.88, UV.y);
+	COLOR = vec4(col * shape, shape * base_a * mix(1.0, 0.45, disabled));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_menu"]
+resource_local_to_scene = true
+shader = SubResource("Shader_menu")
+
+[sub_resource type="StyleBoxFlat" id="Style_shadow"]
+bg_color = Color(0, 0, 0, 0)
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 24
+shadow_offset = Vector2(0, 8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
+
+[node name="MenuButton" type="Button"]
+custom_minimum_size = Vector2(360, 64)
+offset_right = 360.0
+offset_bottom = 64.0
+focus_mode = 2
+theme_override_styles/normal = SubResource("Style_empty")
+theme_override_styles/hover = SubResource("Style_empty")
+theme_override_styles/pressed = SubResource("Style_empty")
+theme_override_styles/focus = SubResource("Style_empty")
+theme_override_styles/disabled = SubResource("Style_empty")
+flat = true
+text = ""
+script = ExtResource("1_menu")
+
+[node name="Shadow" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_shadow")
+
+[node name="Base" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 340.0
+offset_bottom = 76.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Bar" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 10.0
+offset_right = 6.0
+offset_bottom = 46.0
+mouse_filter = 2
+color = Color(0.784314, 0.909804, 0.415686, 1)
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 44.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 320.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.92549, 0.937255, 0.945098, 1)
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="Sub" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 64.0
+offset_top = 42.0
+offset_right = 320.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.564706, 0.643137, 0.682353, 0.9)
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="Chevron" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 316.0
+offset_top = 18.0
+offset_right = 340.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.784314, 0.909804, 0.415686, 1)
+theme_override_font_sizes/font_size = 18
+text = "›"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+
+
+[node name="En" type="Label" parent="."]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 24.0
+offset_right = 276.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.894118, 0.952941, 0.92549, 0.72)
+theme_override_colors/font_shadow_color = Color(0.0235294, 0.0784314, 0.0862745, 0.66)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1

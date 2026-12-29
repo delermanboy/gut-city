@@ -1,0 +1,172 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/meal_plan.gd" id="1_mealplan"]
+[ext_resource type="Texture2D" path="res://assets/art/bg/micro_calm_gpt_v1.png" id="2_bg"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.105882, 0.164706, 0.290196, 1, 0.0549019, 0.164706, 0.227451, 1, 0.0470588, 0.0862745, 0.14902, 1)
+
+[sub_resource type="GradientTexture2D" id="Grad_bg"]
+gradient = SubResource("Gradient_bg")
+width = 1280
+height = 720
+fill_from = Vector2(0.15, 0)
+fill_to = Vector2(0.85, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_stats_pill"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.043, 0.078, 0.145, 0.55)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 1
+border_color = Color(0.305882, 0.788235, 0.909804, 0.3)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[node name="MealPlan" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mealplan")
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 16.0
+offset_right = -48.0
+offset_bottom = 80.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.721569, 0.901961, 0.180392, 1)
+theme_override_font_sizes/font_size = 26
+text = "配餐 · 粮食站"
+
+[node name="StatsLabel" type="RichTextLabel" parent="TopBar"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+bbcode_enabled = true
+text = "[color=#B8E62E]平衡 50[/color]   [color=#4EC9E8]屏障 50[/color]   [color=#E85C8A]压力 30[/color]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+theme_override_font_sizes/normal_font_size = 22
+theme_override_styles/normal = SubResource("Style_stats_pill")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 92.0
+offset_right = -72.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Intro" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.788235, 0.858824, 0.898039, 0.92)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="MeterRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="ProgressLabel" type="Label" parent="Panel/VBox/MeterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.305882, 0.788235, 0.909804, 1)
+theme_override_font_sizes/font_size = 22
+text = "第 1 / 3 回合"
+
+[node name="SCFALabel" type="Label" parent="Panel/VBox/MeterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.901961, 0.180392, 1)
+theme_override_font_sizes/font_size = 22
+text = "产酸 0  /  目标 24"
+
+[node name="DiversityLabel" type="Label" parent="Panel/VBox/MeterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.184314, 0.721569, 0.776471, 1)
+theme_override_font_sizes/font_size = 22
+text = "多样性 0"
+
+[node name="Hand" type="Control" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Picked" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.788235, 0.858824, 0.898039, 0.9)
+theme_override_font_sizes/font_size = 22
+text = "已选 0 / 2"
+
+[node name="RoundResult" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.788235, 0.858824, 0.898039, 0.95)
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ConfirmBtn" type="Button" parent="Panel/VBox/Actions"]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+theme_type_variation = &"AccentButton"
+disabled = true
+text = "结算本回合"
+
+[node name="ContinueBtn" type="Button" parent="Panel/VBox/Actions"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_vertical = 4
+disabled = true
+text = "继续剧情  →"
+

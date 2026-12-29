@@ -1,0 +1,27 @@
+{
+  "id": "colony_v0",
+  "title": "菌群构筑 · 交叉喂养原型",
+  "rounds": 8,
+  "hand_size": 4,
+  "plays_per_round": 2,
+  "start_pool": {"acetate": 0, "lactate": 0, "propionate": 0, "butyrate": 0, "mucus": 0, "barrier": 40},
+  "cards": [
+    {"id": "bifido", "name": "双歧杆菌", "role": "producer", "produces": {"acetate": 3}, "desc": "发酵纤维产乙酸"},
+    {"id": "bacteroides", "name": "拟杆菌", "role": "producer", "produces": {"acetate": 2, "propionate": 1}, "desc": "分解复杂多糖"},
+    {"id": "lacto", "name": "乳酸菌", "role": "producer", "produces": {"lactate": 3}, "desc": "产乳酸"},
+    {"id": "roseburia", "name": "丁酸菌", "role": "converter", "consumes": {"acetate": 2}, "produces": {"butyrate": 3}, "desc": "乙酸 → 丁酸"},
+    {"id": "faecali", "name": "粪球菌", "role": "converter", "consumes": {"lactate": 2}, "produces": {"butyrate": 2}, "desc": "乳酸 → 丁酸"},
+    {"id": "propioni", "name": "丙酸菌", "role": "converter", "consumes": {"lactate": 1}, "produces": {"propionate": 2}, "desc": "乳酸 → 丙酸"},
+    {"id": "epithelium", "name": "上皮细胞", "role": "consumer", "consumes": {"butyrate": 2}, "produces": {"mucus": 2}, "desc": "丁酸供能 → 分泌黏液"},
+    {"id": "goblet", "name": "杯状细胞", "role": "consumer", "consumes": {"butyrate": 1}, "produces": {"mucus": 3}, "desc": "丁酸促黏液分泌"},
+    {"id": "plasma", "name": "浆细胞", "role": "consumer", "consumes": {"propionate": 1}, "produces": {"barrier": 2}, "desc": "丙酸 → IgA 防线"},
+    {"id": "tight_junction", "name": "紧密连接", "role": "consumer", "consumes": {"butyrate": 1}, "produces": {"barrier": 1}, "desc": "丁酸维持紧密连接"},
+    {"id": "mucus_layer", "name": "黏液层", "role": "consumer", "consumes": {"mucus": 2}, "produces": {"barrier": 3}, "desc": "黏液增厚 → 屏障加固"},
+    {"id": "ecoli", "name": "大埃", "role": "opportunist", "produces": {"barrier": -2}, "desc": "乙酸过多时抢位：分数 +2，屏障 −2"}
+  ],
+  "chains": [
+    {"id": "chain_butyrate", "references": ["16672507", "26420851", "27259147"], "name": "丁酸链", "steps": ["bifido", "roseburia", "epithelium", "mucus_layer"], "bonus": 6, "note": "双歧产乙酸 → 丁酸菌产丁酸 → 上皮供能 → 黏液变厚"},
+    {"id": "chain_lactate", "references": ["33191780", "27446020"], "name": "乳酸链", "steps": ["lacto", "faecali", "goblet", "mucus_layer"], "bonus": 6, "note": "乳酸菌产乳酸 → 粪球菌产丁酸 → 杯状细胞 → 黏液"},
+    {"id": "chain_propionate", "references": ["27928878"], "name": "丙酸链", "steps": ["bacteroides", "propioni", "plasma", "tight_junction"], "bonus": 5, "note": "拟杆菌/丙酸菌产丙酸 → 浆细胞 IgA → 紧密连接"}
+  ]
+}

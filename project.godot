@@ -1,0 +1,45 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="菌邻城下"
+; 注意：project.godot 里只有 ';' 是注释，'#' 会被当成 key 的一部分、把下一行整条吃掉。
+; 之前那两行就是写成 '#' 才失效的（use_custom_user_dir 实际一直是 false，存档仍在 app_userdata\菌邻城下）。
+; 现在刻意保持 false：开启后 user:// = %APPDATA%\JunLinChengXia，现有玩家存档会"看起来消失"，
+; 必须和一次性迁移一起发版，不能单独打开。custom_user_dir_name 先留着，开的时候只改上面这个布尔。
+config/use_custom_user_dir=false
+config/custom_user_dir_name="JunLinChengXia"
+config/description="剧情向微生态科普游戏 · 选题1：肠道微生态稳态"
+run/main_scene="res://scenes/Splash.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+GameState="*res://scripts/autoload/game_state.gd"
+SceneRouter="*res://scripts/autoload/scene_router.gd"
+UITheme="*res://scripts/autoload/ui_theme.gd"
+PostProcess="*res://scripts/ui/post_process.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
+QuitGate="*res://scripts/autoload/quit_gate.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1920
+window/size/window_height_override=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+theme/default_font_subpixel_positioning=0
+
+theme/custom="res://assets/theme/main_theme.tres"
+
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0431373, 0.0784314, 0.12549, 1)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_player.gd" id="1_base"]
+
+[node name="CutP3Flood" type="CanvasLayer"]
+process_mode = 3
+layer = 64
+script = ExtResource("1_base")
+base_tex = "res://assets/art/bg/micro_flood_front.png"
+weather_mode = "flood"
+weather_intensity = 0.95
+total_seconds = 4.0
+push_from = 1.0
+push_to = 1.12
+pan_px = 0.0
+lift_px = 0.0
+shake_last = 0.8
+shake_px = 3.0
+fade_to_black = 0.4
+cross_to_tex = ""
+subtitle = ""
+next_path = "res://scenes/Ending.tscn"
+exit_duration = 0.2

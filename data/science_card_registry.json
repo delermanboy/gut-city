@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "note": "GDD-v3 §6 的科学卡清单，作为双向对账的唯一表。S8 因无 PMID 且标「待核实」不计入。新增卡必须先登此表再进数据，避免文档说有、游戏里没有。",
+  "cards": {
+    "S1": {
+      "pmid": "22699609",
+      "evidence": "B"
+    },
+    "S2": {
+      "pmid": "20203603",
+      "evidence": "D"
+    },
+    "S3": {
+      "pmid": "27541692",
+      "evidence": "D"
+    },
+    "S4": {
+      "pmid": "21508958",
+      "evidence": "D"
+    },
+    "S5": {
+      "pmid": "27259147",
+      "evidence": "D"
+    },
+    "S6": {
+      "pmid": "27383980",
+      "evidence": "D"
+    },
+    "S7": {
+      "pmid": "24336217",
+      "evidence": "B"
+    },
+    "S9": {
+      "pmid": "29489753",
+      "evidence": "B"
+    },
+    "S10": {
+      "pmid": "31076401",
+      "evidence": "D"
+    },
+    "S11": {
+      "pmid": "24679531",
+      "evidence": "D"
+    },
+    "S12": {
+      "pmid": "21205640",
+      "evidence": "C"
+    },
+    "S13": {
+      "pmid": "31460832",
+      "evidence": "D"
+    },
+    "S14": {
+      "pmid": "27814521",
+      "evidence": "D"
+    },
+    "S15": {
+      "pmid": "25417104",
+      "evidence": "C"
+    },
+    "S16": {
+      "pmid": "20847294",
+      "evidence": "D"
+    },
+    "S17": {
+      "pmid": "30193112",
+      "evidence": "B"
+    },
+    "S18": {
+      "pmid": "30193113",
+      "evidence": "B"
+    },
+    "S19": {
+      "pmid": "31142853",
+      "evidence": "B"
+    },
+    "S20": {
+      "pmid": "27849619",
+      "evidence": "C"
+    },
+    "S21": {
+      "pmid": "27339979",
+      "evidence": "C"
+    },
+    "S22": {
+      "pmid": "38999862",
+      "evidence": "A"
+    },
+    "S23": {
+      "pmid": "39663462",
+      "evidence": "D"
+    },
+    "S24": {
+      "pmid": "27446020",
+      "evidence": "D"
+    }
+  }
+}

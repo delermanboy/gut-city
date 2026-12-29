@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "flood_v1",
+  "title": "洪水恢复",
+  "rounds": 12,
+  "points_per_round": 4,
+  "actions": {
+    "drain": { "name": "排涝", "recovery_per_point": 2 },
+    "wall": { "name": "修墙", "recovery_per_point": 1 },
+    "forage": { "name": "寻粮", "recovery_per_point": 2, "diversity_per_point": 1 },
+    "signal": { "name": "稳信号", "recovery_per_point": 1 }
+  },
+  "start_keys": { "health": 30, "recovery": 0, "diversity": 70 },
+  "deltas": {
+    "diversity_drain_per_round": -2,
+    "flood_pressure_per_round": [3, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1],
+    "drain_shortfall_health": -4,
+    "leak_unpatched_recovery": -3,
+    "leak_unpatched_health": -2,
+    "diversity_cap": 80
+  },
+  "leaks": [
+    { "round": 2, "id": "leak_east", "label": "东墙漏点" },
+    { "round": 5, "id": "leak_south", "label": "南墙漏点" },
+    { "round": 8, "id": "leak_ferment", "label": "发酵区漏点" },
+    { "round": 11, "id": "leak_gate", "label": "城门漏点" }
+  ],
+  "patch_minigame": {
+    "type": "drag_drop",
+    "prompt": "把对的补丁拖到漏点上——材料不对，堵不住",
+    "cards": [
+      { "id": "patch_mucus", "label": "黏液补丁", "pmid": "27849619" },
+      { "id": "patch_tight", "label": "紧密连接贴片", "pmid": "27259147" },
+      { "id": "patch_patrol", "label": "巡逻支援", "pmid": "21205640" }
+    ],
+    "zones": [
+      { "id": "leak_east", "label": "东墙漏点", "accepts": ["patch_mucus"] },
+      { "id": "leak_south", "label": "南墙漏点", "accepts": ["patch_tight"] },
+      { "id": "leak_ferment", "label": "发酵区漏点", "accepts": ["patch_patrol"] },
+      { "id": "leak_gate", "label": "城门漏点", "accepts": ["patch_mucus", "patch_tight"] }
+    ],
+    "solved_effect": { "recovery": 3, "health": 2 }
+  },
+  "events": [
+    { "id": "f_storm", "round": 4, "name": "二次暴雨", "text": "河又涨了。这回合排涝需求翻倍，health −3。", "effects": { "drain_demand_x2": true, "health": -3 } },
+    { "id": "f_supply", "round": 7, "name": "补给船", "text": "天上送下来 3 份底物——纤维管够，油糖照旧少碰。", "effects": { "substrates": 3 } },
+    { "id": "f_blackout", "round": 9, "name": "塔顶断电", "text": "信号塔黑了。这回合「稳信号」收益 ×2。", "effects": { "signal_x2": true } },
+    { "id": "f_bloom", "round": 10, "name": "大埃扩张", "text": "大埃抢了新地盘。它配比 +0.1，免疫桥 −4——机会主义，不是邪恶。", "effects": { "share_daai": 0.1, "immune": -4 } },
+    { "id": "f_recheck", "round": 12, "name": "复查日", "text": "宿主要去见真正的修城师。症状持续请就医——这不是我们修的了。", "effects": { "ending_hook": true } }
+  ],
+  "probiotic_choice": {
+    "round": 6,
+    "once": true,
+    "flag": "used_probiotic",
+    "prompt": "第 6 回合：抗生素样冲击后的外援抉择——大埃的「重建套餐」递到手边，喝吗？",
+    "accept": {
+      "label": "喝：recovery 立即 +15",
+      "effects": { "recovery": 15, "diversity_cap_delta": -20 },
+      "text_macro": "人体试验显示，抗生素后补充益生菌可能延缓自身菌群重建（S17/S18）。"
+    },
+    "decline": {
+      "label": "不喝：让城自己长",
+      "effects": {},
+      "text_macro": "留存菌种先占位，多样性靠自建恢复（S19）。"
+    },
+    "science": ["S17", "S18", "S19"]
+  },
+  "endings": {
+    "order": ["ch3_selfheal", "ch3_crutch", "ch3_scars"],
+    "rules": [
+      { "id": "ch3_selfheal", "name": "生态自愈", "cond": { "diversity_min": 60, "recovery_min": 70, "used_probiotic": false } },
+      { "id": "ch3_crutch", "name": "外源依赖", "cond": { "used_probiotic": true, "diversity_max": 39 } },
+      { "id": "ch3_scars", "name": "带伤稳态", "cond": { "else": true } }
+    ],
+    "medical_note": "任一结局都带就医提示：症状持续请就医。"
+  },
+  "bridge_tiein": {
+    "note": "配比跨章：开局三桥值按 deck_builder 预设微调（cap ±5），f_bloom 的大埃配比变化写回 deck_builder",
+    "immune_default_band": [40, 70]
+  }
+}

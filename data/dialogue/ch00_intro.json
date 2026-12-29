@@ -1,0 +1,100 @@
+{
+  "id": "ch00",
+  "title": "序章 · 凌晨一点的胃",
+  "_note": "技术示例剧本：结构与接口即正式版，台词与数值均为占位，待策划师《第一章对话脚本》替换为 data/chapter1.json。格式见 docs/tech/dialogue_format.md。",
+  "start": "n_01",
+  "nodes": {
+    "n_01": {
+      "side": "reality",
+      "speaker": "",
+      "text": "凌晨一点。城市的灯还亮着，你刚合上电脑。",
+      "typing_speed": 28,
+      "next": "n_02"
+    },
+    "n_02": {
+      "side": "reality",
+      "speaker": "你",
+      "text": "……胃里空得发慌。楼下那家炸鸡店，好像还开着。",
+      "next": "n_choice"
+    },
+    "n_choice": {
+      "side": "reality",
+      "speaker": "你",
+      "text": "今晚，怎么解决？",
+      "choices": [
+        {
+          "text": "点一份炸鸡外卖",
+          "next": "n_fastfood",
+          "effects": {"flags": {"dinner": "fastfood"}, "stats": {"balance": -6, "barrier": -2}}
+        },
+        {
+          "text": "泡一碗燕麦，加个水果",
+          "next": "n_oat",
+          "effects": {"flags": {"dinner": "oat"}, "stats": {"balance": 6, "barrier": 2}}
+        },
+        {
+          "text": "算了，直接躺下",
+          "next": "n_skip",
+          "effects": {"flags": {"dinner": "skip"}, "stats": {"barrier": -3, "stress": 4}}
+        }
+      ]
+    },
+    "n_fastfood": {
+      "side": "reality",
+      "speaker": "",
+      "text": "你划开外卖软件。三十分钟后，纸袋堆在桌角。",
+      "effects": {"flags": {"ate_late": true}},
+      "next": "n_micro_1"
+    },
+    "n_oat": {
+      "side": "reality",
+      "speaker": "",
+      "text": "你烧了水，泡开一碗燕麦。热气腾起来，屋子安静了一点。",
+      "effects": {"flags": {"ate_late": false}},
+      "next": "n_micro_1"
+    },
+    "n_skip": {
+      "side": "reality",
+      "speaker": "",
+      "text": "你把手机一扣，直接躺下。",
+      "effects": {"flags": {"ate_late": false}},
+      "next": "n_micro_1"
+    },
+    "n_micro_1": {
+      "side": "micro",
+      "speaker": "菌城 · 记录员",
+      "text": "（技术示例台词）菌城的夜色里，城门开了。",
+      "tags": ["待审校"],
+      "effects": {"flags": {"entered_city": true}},
+      "next": "n_micro_2"
+    },
+    "n_micro_2": {
+      "side": "micro",
+      "speaker": "菌城 · 记录员",
+      "text": "今晚的变化会被记进菌城日志。去配餐台看看，宿主的晚餐会怎样改写菌城。",
+      "tags": ["待审校"],
+      "next": "n_to_game"
+    },
+    "n_to_game": {
+      "side": "micro",
+      "speaker": "菌城 · 记录员",
+      "text": "配餐台已经准备好了。",
+      "action": "gameplay",
+      "gameplay_id": "ch01_feed",
+      "return_node": "n_after_game"
+    },
+    "n_after_game": {
+      "side": "micro",
+      "speaker": "菌城 · 记录员",
+      "text": "（技术示例台词）配餐台合上了，日志上多了一行字。",
+      "tags": ["待审校"],
+      "next": "n_end"
+    },
+    "n_end": {
+      "side": "micro",
+      "speaker": "",
+      "text": "—— 垂直切片结束 ——",
+      "action": "ending"
+    }
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "version": "0.1",
+  "author": "策划师",
+  "note": "ending_id 对应剧本 action=ending 的 ending_id。ch1_end/ch2_end 为章末小结（已接入）；ch3_selfheal/ch3_scars/ch3_crutch 为第三章三结局（GDD v3 §5.3，待接线）；final_end 为旧版终章留档（已被三结局取代，不再接线）。",
+  "disclaimer": "本作是科普作品，不构成医疗建议。游戏中的菌群与健康关系均为研究领域的一般性结论，不能用于自我诊断或替代规范诊疗。若出现持续腹痛、便血、体重下降、持续发热等症状，请及时就医。",
+  "disclaimer_short": "科普作品，不构成医疗建议。持续症状请及时就医。",
+  "buttons": {
+    "replay": "再走一遍",
+    "title": "回标题",
+    "next_chapter": "进入第二章",
+    "next_chapter_3": "进入第三章",
+    "close": "关闭"
+  },
+  "credits": {
+    "title": "制作名单",
+    "product": "《菌邻城下》· 剧情向微生态科普游戏 · 参赛作品",
+    "groups": [
+      {
+        "role": "统筹与拍板",
+        "names": [
+          "Chief"
+        ]
+      },
+      {
+        "role": "玩法 / 剧情 / 科学审校",
+        "names": [
+          "策划师"
+        ]
+      },
+      {
+        "role": "Godot 实现",
+        "names": [
+          "工程师"
+        ]
+      },
+      {
+        "role": "视觉 / UI / 素材",
+        "names": [
+          "美术师"
+        ]
+      },
+      {
+        "role": "用例与验收",
+        "names": [
+          "测试员"
+        ]
+      }
+    ],
+    "science_note": "全部科学结论标注来源与证据等级，文献经 PubMed 逐条核对；未核实内容不进入游戏。",
+    "license": [
+      "引擎：Godot Engine 4.7.2（MIT License）",
+      "字体：Noto Sans SC（SIL Open Font License 1.1）"
+    ]
+  },
+  "endings": {
+    "ch1_end": {
+      "type": "chapter_summary",
+      "chapter": 1,
+      "title": "第一章 完 · 油雨",
+      "grade_rules": [
+        {
+          "grade": "good",
+          "all": [
+            {
+              "stat": "balance",
+              "op": ">=",
+              "value": 60
+            },
+            {
+              "stat": "barrier",
+              "op": ">=",
+              "value": 55
+            }
+          ]
+        },
+        {
+          "grade": "ok",
+          "all": [
+            {
+              "stat": "balance",
+              "op": ">=",
+              "value": 45
+            }
+          ]
+        },
+        {
+          "grade": "bad",
+          "all": []
+        }
+      ],
+      "grades": {
+        "good": {
+          "title": "墙还在",
+          "subtitle": "油雨下了一夜，城没塌。",
+          "body": [
+            "油雨停的时候，东墙的缝补上了最后一层黏液。",
+            "双歧的酸产得少，但没停。名单上走的居民不多。",
+            "丁丁说：这场雨我们扛过去了。下一场，不一定。"
+          ],
+          "points": [
+            {
+              "text": "你投进去的纤维被发酵成短链脂肪酸——那是上皮细胞的口粮，口粮稳，黏液就稳。",
+              "card": "S5",
+              "image": "res://assets/art/bg/points/pt_scfa_chain.png"
+            },
+            {
+              "text": "油雨没有「毒」：它挤掉的是纤维的位置。断的是产酸的源头。",
+              "card": "S1",
+              "image": "res://assets/art/bg/micro_oil_rain.png"
+            },
+            {
+              "text": "居民名单几天就能换一遍——油雨能改写它，粮雨也能。",
+              "card": "S7",
+              "image": "res://assets/art/bg/points/pt_roster.png"
+            }
+          ],
+          "next_hint": "第二章《城墙与巡逻队》：黏液层在变薄，巡逻队越来越急。"
+        },
+        "ok": {
+          "title": "漏水的城",
+          "subtitle": "墙还在，但一直在渗。",
+          "body": [
+            "油雨把半条街泡进了糖浆里，大埃的队伍排到了城墙根。",
+            "墙补了一半，漏了一半。丁丁修了一夜。",
+            "上面的世界还在点外卖——油云没有散。"
+          ],
+          "points": [
+            {
+              "text": "纤维断供 → 发酵停 → 短链脂肪酸减少 → 上皮挨饿 → 黏液变薄，这条链今晚走完了一遍。",
+              "card": "S5",
+              "image": "res://assets/art/bg/points/pt_scfa_chain.png"
+            },
+            {
+              "text": "单一底物喂不起一座城：多样性掉下去，抗风险的能力也跟着掉。",
+              "card": "S1",
+              "image": "res://assets/art/bg/points/pt_monoculture.png"
+            },
+            {
+              "text": "机会主义者不是敌人，但把城交给一种居民，赌的是下一场雨。",
+              "card": "S7",
+              "image": "res://assets/art/bg/points/pt_opportunist.png"
+            }
+          ],
+          "next_hint": "第二章《城墙与巡逻队》：裂缝会先从最薄的地方裂开。"
+        },
+        "bad": {
+          "title": "城在漏",
+          "subtitle": "水痕没有停过。",
+          "body": [
+            "黏液层薄得能看见上皮的轮廓。",
+            "发酵厂几乎停了，城里只剩大埃的糖苗在长。",
+            "丁丁把最后一点酸抹上墙，像在糊一层纸。"
+          ],
+          "points": [
+            {
+              "text": "产酸断了，上皮的能量与黏液分泌都跟不上——墙是从里往外塌的。",
+              "card": "S7",
+              "image": "res://assets/art/bg/points/pt_wall_collapse.png"
+            },
+            {
+              "text": "菌群没有「好菌坏菌」，但有多样性：单一化本身就是风险。",
+              "card": "S1",
+              "image": "res://assets/art/bg/points/pt_monoculture.png"
+            },
+            {
+              "text": "上面的世界每点一次外卖，这里就多下一场油雨。",
+              "card": "S11",
+              "image": "res://assets/art/bg/micro_oil_rain.png"
+            }
+          ],
+          "next_hint": "第二章《城墙与巡逻队》：有些账，会以渗水的方式记回来。"
+        }
+      },
+      "head_image": "res://assets/art/bg/micro_stop.png"
+    },
+    "ch2_end": {
+      "type": "chapter_summary",
+      "chapter": 2,
+      "title": "第二章 完 · 三座桥",
+      "grade_rules": [
+        {
+          "grade": "good",
+          "all": [
+            {
+              "stat": "balance",
+              "op": ">=",
+              "value": 55
+            },
+            {
+              "stat": "barrier",
+              "op": ">=",
+              "value": 55
+            }
+          ]
+        },
+        {
+          "grade": "ok",
+          "all": [
+            {
+              "stat": "balance",
+              "op": ">=",
+              "value": 45
+            }
+          ]
+        },
+        {
+          "grade": "bad",
+          "all": []
+        }
+      ],
+      "grades": {
+        "good": {
+          "title": "桥还撑着",
+          "subtitle": "三座桥没有一座是满的，但它们都还在。",
+          "body": [
+            "林一在医院坐了很久。医生说，不算严重，但得改。",
+            "走出门的时候，她第一次没有立刻打开工作群。",
+            "菌城的雨停了。城墙还漏着，居民们开始自己补。"
+          ],
+          "points": [
+            {
+              "text": "肠屏障是多层结构：黏液层、上皮紧密连接和免疫共同维持。所谓「肠漏」在人体中的诊断意义仍无定论。",
+              "card": "S10",
+              "image": "res://assets/art/bg/points/pt_barrier_layers.png"
+            },
+            {
+              "text": "免疫的价值在于平衡。动物实验显示，特定菌群可诱导调节性 T 细胞，训练免疫耐受。",
+              "card": "S12",
+              "image": "res://assets/art/bg/points/pt_immune_balance.png"
+            },
+            {
+              "text": "肠脑轴是双向的多条通路，不是菌群单向操控情绪；人体因果证据仍有限。",
+              "card": "S13",
+              "image": "res://assets/art/bg/points/pt_gut_brain.png"
+            }
+          ],
+          "next_hint": "第三章《风暴之后》：一场抗生素，会把这城重新洗一遍。"
+        },
+        "ok": {
+          "title": "勉强过桥",
+          "subtitle": "桥没塌，但每一座都在响。",
+          "body": [
+            "医生的话她记住了前半句：不算严重。",
+            "后半句「得改」，被她在地铁上想了很久。",
+            "菌城的巡逻队还在超时值班，城墙的缝用旧料补着。"
+          ],
+          "points": [
+            {
+              "text": "「肠漏」不是独立诊断，别把它当成所有症状的答案。",
+              "card": "S10",
+              "image": "res://assets/art/bg/points/pt_barrier_layers.png"
+            },
+            {
+              "text": "免疫不是越高越好：过强会攻击自身，过弱则易感染。",
+              "card": "S12",
+              "image": "res://assets/art/bg/points/pt_immune_balance.png"
+            },
+            {
+              "text": "情绪与肠道有关联，但「菌群操控情绪」是过度解读。",
+              "card": "S13",
+              "image": "res://assets/art/bg/points/pt_gut_brain.png"
+            }
+          ],
+          "next_hint": "第三章《风暴之后》：有些裂口，会在下一次冲击时暴露。"
+        },
+        "bad": {
+          "title": "桥在响",
+          "subtitle": "警报没有停，只是你习惯了。",
+          "body": [
+            "林一从医院出来，直接回了公司。",
+            "方案还要改，客户还在等，肚子疼就先忍着。",
+            "菌城的巡逻队把警戒拉到了最高，城墙在夜里一块块掉。"
+          ],
+          "points": [
+            {
+              "text": "屏障不是一堵墙，是三明治一样的多层结构；单靠补剂补不回来。",
+              "card": "S10",
+              "image": "res://assets/art/bg/points/pt_barrier_layers.png"
+            },
+            {
+              "text": "免疫需要平衡——「增强免疫力」不等于「更健康」。",
+              "card": "S12",
+              "image": "res://assets/art/bg/points/pt_immune_balance.png"
+            },
+            {
+              "text": "若症状持续、出现便血或体重下降，请及时就医，不要自行处理。",
+              "card": null,
+              "image": "res://assets/art/bg/points/pt_redline.png"
+            }
+          ],
+          "next_hint": "第三章《风暴之后》：账，总是要算的。"
+        }
+      },
+      "head_image": "res://assets/art/bg/wall_macro.png"
+    },
+    "ch3_selfheal": {
+      "type": "final",
+      "chapter": 3,
+      "title": "第三章 完 · 生态自愈",
+      "subtitle": "没靠外援，城自己长回来了。",
+      "body": [
+        "水退那天，双歧的锅第一个重新冒泡。留住的菌种，一个都没白留。",
+        "新的城墙比原来的厚——不是补出来的厚，是长出来的厚。",
+        "林一把复查单贴在冰箱上。这次，她去了。"
+      ],
+      "points": [
+        {
+          "text": "多样性高、结构稳的菌群，受扰动后恢复更稳——留种就是留本钱。",
+          "card": "S19",
+          "image": "res://assets/art/bg/points/pt_seed_vault.png"
+        },
+        {
+          "text": "抗生素样冲击后的恢复往往不完全、因人而异：没有「恢复如初」这回事。",
+          "card": "S16",
+          "image": "res://assets/art/bg/micro_eternal_night.png"
+        },
+        {
+          "text": "游戏里的城能自愈；现实里症状持续，请及时就医。",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_redline.png"
+        }
+      ],
+      "head_image": "res://assets/art/bg/micro_calm.png"
+    },
+    "ch3_scars": {
+      "type": "final",
+      "chapter": 3,
+      "title": "第三章 完 · 带伤稳态",
+      "subtitle": "墙上有补丁，锅里还有杂音。城活着。",
+      "body": [
+        "东墙的补丁没拆，南墙又添一道。双歧管这叫带伤稳态。",
+        "林一改了三件事：睡觉、早饭、外卖的频率。都不是大事，都难。",
+        "城不再是原来那座城。可稳态从来不是回到过去，是往前长。"
+      ],
+      "points": [
+        {
+          "text": "菌群是动态、个体化的生态系统，随饮食与作息持续波动——稳态是动词。",
+          "card": "S19",
+          "image": "res://assets/art/bg/points/pt_dynamic_steady.png"
+        },
+        {
+          "text": "外源益生菌的定植高度个体化，「吃了就长住」是想当然。",
+          "card": "S17",
+          "image": "res://assets/art/bg/points/pt_probio_ship.png"
+        },
+        {
+          "text": "复查听医生的：症状持续、便血、体重下降，及时就医。",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_redline.png"
+        }
+      ],
+      "head_image": "res://assets/art/bg/micro_eternal_night.png"
+    },
+    "ch3_crutch": {
+      "type": "final",
+      "chapter": 3,
+      "title": "第三章 完 · 外源依赖",
+      "subtitle": "外援的菌还在。急是救了，账在后面。",
+      "body": [
+        "重建套餐的空瓶排成一排。城是不闹了——可闹不闹，以前是它自己说了算。",
+        "自留的菌种被挤在角落，长得慢，声音小。",
+        "林一的购物车里，又躺下了广告上最响的那一款。"
+      ],
+      "points": [
+        {
+          "text": "部分人体研究显示：抗生素后使用益生菌，反而延迟了自身黏膜菌群重建。",
+          "card": "S18",
+          "image": "res://assets/art/bg/points/pt_probio_ship.png"
+        },
+        {
+          "text": "益生菌的证据挑适应症：特定病症有效不等于人人有益。先问医生，再看广告。",
+          "card": "S22",
+          "image": "res://assets/art/bg/points/pt_probio_ship.png"
+        },
+        {
+          "text": "外援和补剂都不能替代医生。症状持续，请及时就医。",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_redline.png"
+        }
+      ],
+      "head_image": "res://assets/art/bg/micro_stop.png"
+    },
+    "final_end": {
+      "type": "final",
+      "title": "终章 · 风暴之后",
+      "grade_rules": [
+        {
+          "grade": "A",
+          "all": [
+            {
+              "stat": "diversity",
+              "op": ">=",
+              "value": 60
+            },
+            {
+              "stat": "recovery",
+              "op": ">=",
+              "value": 60
+            }
+          ]
+        },
+        {
+          "grade": "B",
+          "all": [
+            {
+              "stat": "diversity",
+              "op": ">=",
+              "value": 40
+            }
+          ]
+        },
+        {
+          "grade": "C",
+          "all": []
+        }
+      ],
+      "grades": {
+        "A": {
+          "title": "新稳态",
+          "subtitle": "你恢复的不是原来那座城，是一座更稳的城。",
+          "body": [
+            "风暴过去之后，菌城没有回到从前的样子。",
+            "有些居民再也没回来，但更多的居民住了进来。城墙是新的，修法也是新的。",
+            "林一终于明白：稳态不是一个结果，是一种一直在做的动作。"
+          ],
+          "points": [
+            {
+              "text": "抗生素扰动后，菌群恢复往往不完全，而且因人而异。",
+              "card": "S16",
+              "image": "res://assets/art/bg/micro_eternal_night.png"
+            },
+            {
+              "text": "口服益生菌在人体黏膜的定植高度个体化——「吃了就长住」是想当然。",
+              "card": "S17",
+              "image": "res://assets/art/bg/points/pt_probio_ship.png"
+            },
+            {
+              "text": "菌群是动态、个体化的生态系统，会随饮食、作息和疾病状态持续波动。",
+              "card": "S19",
+              "image": "res://assets/art/bg/points/pt_dynamic_steady.png"
+            }
+          ]
+        },
+        "B": {
+          "title": "表面缓解",
+          "subtitle": "症状轻了，但城市还很脆。",
+          "body": [
+            "补剂让几项指标好看了一点，屏幕上的箭头终于朝上了。",
+            "可城墙上的裂缝还在，只是被盖住了。",
+            "林一知道，下一次风暴来的时候，这座城撑不了太久。"
+          ],
+          "points": [
+            {
+              "text": "益生菌不是「万能补丁」：在部分人体研究中，抗生素后使用益生菌反而延迟了黏膜菌群重建。",
+              "card": "S18",
+              "image": "res://assets/art/bg/points/pt_probio_ship.png"
+            },
+            {
+              "text": "恢复需要时间，也存在个体差异；短期指标好看，不等于生态系统稳了。",
+              "card": "S16",
+              "image": "res://assets/art/bg/micro_eternal_night.png"
+            },
+            {
+              "text": "微生态干预有边界，不能替代规范诊疗。",
+              "card": "S18",
+              "image": "res://assets/art/bg/points/pt_redline.png"
+            }
+          ]
+        },
+        "C": {
+          "title": "滞后代价",
+          "subtitle": "稳态破坏有滞后代价，只是账单来得晚一点。",
+          "body": [
+            "风暴之后，林一又回到了原来的作息。",
+            "菌城没有再发出警报——它只是安静地，一天比一天空。",
+            "有些伤害不会立刻疼，但它们会记住。"
+          ],
+          "points": [
+            {
+              "text": "菌群昼夜节律紊乱会影响代谢稳态（小鼠实验证据，人体证据仍在积累）。",
+              "card": "S15",
+              "image": "res://assets/art/bg/points/pt_circadian.png"
+            },
+            {
+              "text": "抗生素后的菌群恢复不完整，反复扰动会累积影响。",
+              "card": "S16",
+              "image": "res://assets/art/bg/micro_eternal_night.png"
+            },
+            {
+              "text": "若症状持续，请就医——游戏不能替代医生。",
+              "card": null,
+              "image": "res://assets/art/bg/points/pt_redline.png"
+            }
+          ]
+        }
+      },
+      "head_image": "res://assets/art/bg/micro_flood_front.png"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "note": "全按钮文案（按键位取，不要在脚本里写死中文）。表见 docs/按钮文案表-v1.md。原则：短、口语、有城里的味道，不用「下一步」这类通用词；标题六块木牌与图鉴工具页保持原样。",
+  "title": {
+    "menu_start": "开始",
+    "menu_continue": "继续",
+    "menu_settings": "设置",
+    "menu_trial": "体验",
+    "menu_build": "菌群构筑",
+    "menu_quit": "退出",
+    "_note": "标题页零成本理解优先，文案不动；英文小标保留"
+  },
+  "mealplan": {
+    "confirm_picking": "落料 · 开锅",
+    "confirm_round_done": "看这一锅的账",
+    "confirm_next_round": "下一锅",
+    "continue": "出粮站  →"
+  },
+  "bridge": {
+    "settle": "收工 · 记账",
+    "continue": "过桥回城  →"
+  },
+  "flood": {
+    "settle": "封这一夜",
+    "continue": "水退了，回城"
+  },
+  "colony": {
+    "settle": "落刀 · 结算这一手",
+    "sample": "采样 · 揭开暗牌 · 少出一张",
+    "evict_cancel": "先不出这张",
+    "back": "回城门"
+  },
+  "ending": {
+    "replay": "再走一遍这座城",
+    "title": "回城门"
+  },
+  "chapter_card": {
+    "next_format": "{chapter_title}",
+    "next_short": "进第二章",
+    "_note": "带章节名优先；若版面压不过主图，再退短版"
+  },
+  "settings": {
+    "close": "关闭",
+    "replay_opening": "再看一遍开场",
+    "slot_format": "{n} 号档"
+  },
+  "codex": {
+    "close": "关闭",
+    "title": "菌邻城下图鉴",
+    "_note": "工具页用工具词，不加戏"
+  },
+  "story": {
+    "codex": "图鉴",
+    "auto": "自动",
+    "_note": "常驻小控件保持原样"
+  },
+  "opening": {
+    "skip": "跳过",
+    "any_key": "按任意键跳过"
+  }
+}

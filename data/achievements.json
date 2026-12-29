@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "achievements": [
+    {"id": "first_step", "title": "第一口底物", "desc": "完成一次底物投放"},
+    {"id": "balanced_wall", "title": "墙修回来了", "desc": "底物投放达标"},
+    {"id": "chain_master", "title": "记住这条链", "desc": "通过一次复述连线"},
+    {"id": "three_bridges", "title": "三桥调度员", "desc": "完成一次三桥调度"},
+    {"id": "bridge_steady", "title": "稳态达成", "desc": "三桥调度达标"},
+    {"id": "card_collector", "title": "图鉴收集者", "desc": "解锁 5 张科学卡"},
+    {"id": "chapter_done", "title": "第一章 · 油雨", "desc": "完成第一章"},
+    {"id": "trial_done", "title": "体验通关", "desc": "完成 3 分钟体验包"}
+  ]
+}

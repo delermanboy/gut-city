@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_player.gd" id="1_base"]
+
+[node name="CutP2BuildWall" type="CanvasLayer"]
+process_mode = 3
+layer = 64
+script = ExtResource("1_base")
+base_tex = "res://assets/art/bg/wip_wall_macro_v2.png"
+weather_mode = "calm"
+weather_intensity = 0.0
+total_seconds = 4.0
+push_from = 1.0
+push_to = 1.06
+pan_px = 40.0
+lift_px = 6.0
+shake_last = 0.0
+shake_px = 0.0
+fade_to_black = 0.0
+cross_to_tex = "res://assets/art/endings/ch2_end.png"
+cross_duration = 0.55
+subtitle = ""
+next_path = "res://scenes/ChapterPoints.tscn"
+next_chapter_data = "res://data/chapter3.json"
+exit_duration = 0.2

@@ -1,0 +1,218 @@
+{
+  "version": 2,
+  "note": "每章结语 8 行（滚屏 ChapterPoints 用），v2 补 image 字段。口径：第 1 行标题行 head=true、image=null（走标题拍，不配图）；2-8 行各配一张底图，每条 ≤24 字、直接说结果不铺垫。结语内容与等级无关（科学结论对所有人一致），等级只改章节卡的标题/副标/总结。",
+  "source_of_truth": "章末滚屏只用本章文件；章节卡/城志/结局继续用 endings.json（等级相关）。三处不交叉。",
+  "chapters": {
+    "ch1": {
+      "chapter_title": "第一章 油雨",
+      "lines": [
+        {
+          "text": "第一章 完 · 油雨",
+          "head": true,
+          "card": null,
+          "image": null
+        },
+        {
+          "text": "油不是毒，它挤掉的是纤维的位子",
+          "card": "S7",
+          "image": "res://assets/art/bg/micro_oil_rain.png"
+        },
+        {
+          "text": "纤维断供 → 发酵停 → 酸变少",
+          "card": "S5",
+          "image": "res://assets/art/bg/points/pt_scfa_chain.png"
+        },
+        {
+          "text": "酸一少，上皮挨饿，黏液就薄",
+          "card": "S5",
+          "image": "res://assets/art/bg/points/pt_epithelium_hungry.png",
+          "fallback_image": "res://assets/art/bg/points/pt_wall_collapse.png"
+        },
+        {
+          "text": "墙是从里往外塌的，不是外面砸穿的",
+          "card": "S5",
+          "image": "res://assets/art/bg/points/pt_wall_collapse.png"
+        },
+        {
+          "text": "单一底物喂不起一座城",
+          "card": "S1",
+          "image": "res://assets/art/bg/points/pt_monoculture.png"
+        },
+        {
+          "text": "名单几天就能换一遍——粮能改写它",
+          "card": "S7",
+          "image": "res://assets/art/bg/points/pt_roster.png"
+        },
+        {
+          "text": "第一章的账，结在第二章的墙上",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_ledger.png",
+          "fallback_image": "res://assets/art/bg/points/pt_roster.png"
+        }
+      ]
+    },
+    "ch2": {
+      "chapter_title": "第二章 城墙与巡逻队",
+      "lines": [
+        {
+          "text": "第二章 完 · 三座桥",
+          "head": true,
+          "card": null,
+          "image": null
+        },
+        {
+          "text": "三座桥，一口锅：料和人都是同一批",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_three_bridges.png",
+          "fallback_image": "res://assets/art/bg/micro_calm.png"
+        },
+        {
+          "text": "免疫不是越高越好，是落在区间里（动物实验）",
+          "card": "S12",
+          "image": "res://assets/art/bg/points/pt_immune_balance.png"
+        },
+        {
+          "text": "屏障是多层的三明治，不是一堵墙",
+          "card": "S10",
+          "image": "res://assets/art/bg/points/pt_barrier_layers.png"
+        },
+        {
+          "text": "肠漏不是诊断，别拿它套万病",
+          "card": "S10",
+          "image": "res://assets/art/bg/points/pt_leaky_wall.png",
+          "fallback_image": "res://assets/art/bg/points/pt_barrier_layers.png"
+        },
+        {
+          "text": "情绪和肠道有关联，但没有单向操控",
+          "card": "S13",
+          "image": "res://assets/art/bg/points/pt_association.png",
+          "fallback_image": "res://assets/art/bg/points/pt_gut_brain.png"
+        },
+        {
+          "text": "肠脑轴是双向通路，人体因果仍有限",
+          "card": "S13",
+          "image": "res://assets/art/bg/points/pt_gut_brain.png"
+        },
+        {
+          "text": "桥没塌，可每一座都在响",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_bridges_crack.png",
+          "fallback_image": "res://assets/art/bg/micro_calm.png"
+        }
+      ]
+    },
+    "ch3": {
+      "chapter_title": "第三章 风暴之后",
+      "lines": [
+        {
+          "text": "第三章 完 · 风暴之后",
+          "head": true,
+          "card": null,
+          "image": null
+        },
+        {
+          "text": "一场风暴，把城重新洗了一遍",
+          "card": null,
+          "image": "res://assets/art/bg/micro_flood_front.png"
+        },
+        {
+          "text": "恢复往往不完全，也没有恢复如初",
+          "card": "S16",
+          "image": "res://assets/art/bg/points/pt_partial_repair.png",
+          "fallback_image": "res://assets/art/bg/micro_eternal_night.png"
+        },
+        {
+          "text": "外来的菌定不定得住，因人而异",
+          "card": "S17",
+          "image": "res://assets/art/bg/points/pt_probio_ship.png"
+        },
+        {
+          "text": "抗生素后补益生菌，可能拖慢重建",
+          "card": "S18",
+          "image": "res://assets/art/bg/points/pt_probiotic_delay.png",
+          "fallback_image": "res://assets/art/bg/points/pt_probio_ship.png"
+        },
+        {
+          "text": "留种多，恢复往往更稳（相关性证据）",
+          "card": "S19",
+          "image": "res://assets/art/bg/points/pt_seed_vault.png"
+        },
+        {
+          "text": "稳态不是回到过去，是一直在做的事",
+          "card": "S19",
+          "image": "res://assets/art/bg/points/pt_dynamic_steady.png"
+        },
+        {
+          "text": "症状持续、便血、体重下降——及时就医",
+          "card": null,
+          "image": "res://assets/art/bg/points/pt_redline.png"
+        }
+      ]
+    }
+  },
+  "image_seats": {
+    "total": 21,
+    "reused": 13,
+    "new_needed": 8,
+    "new_list": [
+      {
+        "key": "pt_epithelium_hungry",
+        "chapter": "ch1",
+        "line": 4,
+        "scene": "上皮细胞趴在变薄的黏液层后，光一点点暗下去，没有食物进来的迹象"
+      },
+      {
+        "key": "pt_ledger",
+        "chapter": "ch1",
+        "line": 8,
+        "scene": "城门内侧的木账板，墨迹一行行记着谁家上工、谁家灭灯，边角有雨水痕"
+      },
+      {
+        "key": "pt_three_bridges",
+        "chapter": "ch2",
+        "line": 2,
+        "scene": "三座桥同接一口发酵锅：桥面各自通往城墙、巡逻营、信号塔，料都从锅边抬出"
+      },
+      {
+        "key": "pt_leaky_wall",
+        "chapter": "ch2",
+        "line": 5,
+        "scene": "墙上有细孔，水在渗但不塌——通透性变化，不是破洞"
+      },
+      {
+        "key": "pt_association",
+        "chapter": "ch2",
+        "line": 6,
+        "scene": "两条平行的水流各自流着，中间没有任何箭头或连接，暗示相关不等于因果"
+      },
+      {
+        "key": "pt_bridges_crack",
+        "chapter": "ch2",
+        "line": 8,
+        "scene": "三座桥都带着细裂缝，灯还亮着、旗还在，桥没塌但处处在响"
+      },
+      {
+        "key": "pt_partial_repair",
+        "chapter": "ch3",
+        "line": 3,
+        "scene": "洪水退后的城墙：新补的砖与旧砖颜色不齐，缺口补上了一半，修法粗糙但城还站着"
+      },
+      {
+        "key": "pt_probiotic_delay",
+        "chapter": "ch3",
+        "line": 5,
+        "scene": "外援的运货大车把巷口堵住，本地工匠挑着工具只能绕远路——重建被拖慢"
+      }
+    ]
+  },
+  "render_note": "每行一个 item，head 行 40 号、其余 26 号；card 非空时行末追加〔来源卡 S5〕16 号；底图随字形动：crossfade 0.8s 随 rise、停留期 Ken Burns 1.00→1.05、亮度 0.40 + 底部暗场。三级兜底：image 不存在 → fallback_image → 纯黑（全程不报错）。节奏 RISE 0.8s / HOLD 2.5s / EXIT 0.9s，head 行 HOLD 1.2s。",
+  "sources_note": "S1 HMP 2012 PMID 22699609；S5 Koh 2016 PMID 27259147；S7 David 2014 PMID 24336217；S10 肠屏障多层结构（综述口径）；S11 三桥同源（本章机制）；S12 免疫平衡（动物实验口径）；S13 肠脑轴双向（人体因果证据有限）；S16 Dethlefsen 2011 PMID 20847294；S17 Zmora 2018 PMID 30193112；S18 Suez 2018 PMID 30193113；S19 iHMP 2019 PMID 31142853。",
+  "fallback_note": "开发期保险：8 席新图未落地时用语义最近的现有图顶着，只为避免滚屏出现纯黑底。兜底图不计入交付门槛，也不代表该席位合格——交付前必须 21 席主图全部就位。",
+  "gate": {
+    "delivery_rule": "主图 21/21 必须存在（FileAccess.file_exists），缺一张即判失败",
+    "fallback_counted_as_pass": false,
+    "primary_seats": 21,
+    "head_lines_excluded": 3,
+    "fail_message_format": "MISSING_CLOSING_IMAGE {key} ({chapter} line {index})"
+  }
+}

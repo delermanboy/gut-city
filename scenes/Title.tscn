@@ -1,0 +1,119 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/art/branding/wip_cover_16x9_v2.png" id="2_decor"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansSC-Bold.otf" id="3_bold"]
+[ext_resource type="Script" path="res://scripts/ui/title_parallax.gd" id="9_parallax"]
+
+[sub_resource type="Gradient" id="Gradient_title"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.105882, 0.164706, 0.290196, 1, 0.078431, 0.12549, 0.235294, 1, 0.047059, 0.086275, 0.14902, 1)
+
+[sub_resource type="GradientTexture2D" id="Grad_title"]
+gradient = SubResource("Gradient_title")
+width = 1280
+height = 720
+fill_from = Vector2(0.15, 0)
+fill_to = Vector2(0.85, 1)
+
+[sub_resource type="Gradient" id="Gradient_vignette"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.047059, 0.086275, 0.14902, 0, 0.047059, 0.086275, 0.14902, 0.22, 0.023529, 0.043137, 0.07451, 0.58)
+
+[sub_resource type="GradientTexture2D" id="Grad_vignette"]
+gradient = SubResource("Gradient_vignette")
+width = 1280
+height = 720
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Grad_title")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="KeyArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_decor")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Vignette" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("Grad_vignette")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0117647, 0.0235294, 0.0431373, 0.45)
+
+[node name="Left" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -322.0
+offset_right = 780.0
+offset_bottom = -64.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92549, 0.937255, 0.945098, 1)
+theme_override_colors/font_shadow_color = Color(0.0235294, 0.0431373, 0.0784314, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("3_bold")
+text = ""
+
+[node name="SubtitleLabel" type="Label" parent="Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.564706, 0.643137, 0.682353, 1)
+theme_override_colors/font_outline_color = Color(0.0196078, 0.0392157, 0.0784314, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "肠道微生态 · 剧情科普游戏"
+horizontal_alignment = 0
+
+[node name="Spacer" type="Control" parent="Left"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "colony_v1",
+  "title": "菌群构筑 · 交叉喂养",
+  "species": [
+    {"id": "dingding", "name": "丁丁", "share": 0.25},
+    {"id": "shuangqi", "name": "双歧", "share": 0.25},
+    {"id": "ani", "name": "阿拟", "share": 0.25},
+    {"id": "daai", "name": "大埃", "share": 0.25}
+  ],
+  "presets": [
+    {"id": "balanced", "name": "均衡开局", "shares": {"dingding": 0.25, "shuangqi": 0.25, "ani": 0.25, "daai": 0.25},
+     "desc": "四种菌平均，先看牌再决定养谁"},
+    {"id": "fiber", "name": "纤维路线", "shares": {"dingding": 0.3, "shuangqi": 0.3, "ani": 0.3, "daai": 0.1},
+     "desc": "阿拟/双歧占优，容易摸到拆解与产酸牌"},
+    {"id": "sugar", "name": "油糖路线", "shares": {"dingding": 0.2, "shuangqi": 0.2, "ani": 0.2, "daai": 0.4},
+     "desc": "大埃扩张：不挑操作、上手省事，但能打的牌少——短期省心，长期吃亏"}
+  ],
+  "cards": [
+    {"id": "B1", "species": "shuangqi", "name": "淀粉发酵", "out": {"acetate": 2}, "requires": {}, "chain_steps": ["chain1"], "pmid": "16672507", "tag": "in_vitro", "text_micro": "双歧把淀粉拆开，吐出乙酸。", "text_macro": "你吃下的淀粉，有一部分被菌群发酵成短链脂肪酸。"},
+    {"id": "B2", "species": "shuangqi", "name": "黏液采食", "out": {"generic": 1, "mucus": -1}, "requires": {}, "chain_steps": ["chain3"], "pmid": "28721502", "tag": "in_vitro", "text_micro": "拆黏蛋白救急，但城墙薄了一层。", "text_macro": "菌群在缺纤维时会转而利用黏液层，这是双刃剑。"},
+    {"id": "B3", "species": "shuangqi", "name": "关键种", "out": {"chain_bonus": 0.25}, "requires": {}, "chain_steps": ["chain1"], "pmid": "41615721", "tag": "review", "text_micro": "关键种在场，整条链跑得更顺。", "text_macro": "群落里少数关键种能带动整条代谢链。"},
+    {"id": "A1", "species": "ani", "name": "多糖收割", "out": {"generic": 2}, "requires": {}, "chain_steps": ["chain2"], "pmid": "36557749", "tag": "in_vitro", "text_micro": "阿拟把复杂多糖拆成通用底物。", "text_macro": "膳食纤维的分解靠一群会拆多糖的菌。"},
+    {"id": "A2", "species": "ani", "name": "拆解者", "out": {"generic": 2, "mucus": -1}, "requires": {"generic": 1}, "chain_steps": ["chain2"], "pmid": "33202267", "tag": "review", "text_micro": "连黏液也拆，效率高但有代价。", "text_macro": "底物不足时，菌群会转向宿主自身的糖蛋白。"},
+    {"id": "A3", "species": "ani", "name": "底物共享", "out": {"generic": 2}, "requires": {}, "chain_steps": ["chain2"], "pmid": "33202267", "tag": "review", "text_micro": "把底物分给别的菌，整城受益。", "text_macro": "交叉喂养的核心：一种菌的废物是另一种菌的底物。"},
+    {"id": "D1", "species": "dingding", "name": "乙酸转丁酸", "out": {"butyrate": 2}, "requires": {"acetate": 2}, "chain_steps": ["chain1"], "pmid": "16672507", "tag": "in_vitro", "text_micro": "丁丁收下乙酸，产出丁酸。", "text_macro": "丁酸菌利用乙酸合成丁酸，是交叉喂养的经典一环。"},
+    {"id": "D2", "species": "dingding", "name": "上皮供能", "out": {"barrier": 4}, "requires": {"butyrate": 1}, "chain_steps": ["chain1"], "pmid": "27259147", "tag": "review", "text_micro": "丁酸喂给上皮，城墙更结实。", "text_macro": "丁酸是结肠上皮的重要能量来源之一。"},
+    {"id": "D3", "species": "dingding", "name": "黏液增厚", "out": {"mucus": 2}, "requires": {"butyrate": 1}, "chain_steps": ["chain3"], "pmid": "23692866", "tag": "animal", "text_micro": "黏液厚了一层，今晚漏不进来。", "text_macro": "动物实验显示，丁酸可促进黏液分泌。"},
+    {"id": "E1", "species": "daai", "name": "扰动扩张", "out": {"share_daai": 0.1}, "requires": {}, "chain_steps": ["chain3"], "pmid": "37491458", "tag": "review", "text_micro": "天灾之后，大埃抢到了更多的位置。", "text_macro": "扰动后兼性厌氧菌容易扩张，这是机会主义而非邪恶。"},
+    {"id": "E2", "species": "daai", "name": "占位护城", "out": {"barrier": 2}, "requires": {}, "chain_steps": [], "pmid": "", "tag": "pending", "text_micro": "大埃占住位子，外敌进不来。", "text_macro": "占位抵抗的机制仍待核实，暂不进图鉴。"},
+    {"id": "E3", "species": "daai", "name": "快速增值", "out": {"share_daai": 0.05}, "requires": {}, "chain_steps": [], "pmid": "", "tag": "pending", "text_micro": "底物还有剩，大埃又多了一点。", "text_macro": "快速增值的文献支撑待补，暂不进图鉴。"}
+  ],
+  "chains": [
+    {"id": "chain1", "name": "乙酸接力", "steps": ["B1", "D1", "D2"], "bonus": 1.25, "pmids": ["16672507", "26420851", "27446020", "27259147"]},
+    {"id": "chain2", "name": "多糖拆解", "steps": ["A1", "A2", "B1"], "bonus": 1.15, "pmids": ["36557749", "33202267", "27928878"]},
+    {"id": "chain3", "name": "黏液循环", "steps": ["D3", "B2", "D2"], "bonus": 1.2, "pmids": ["23692866", "28721502", "25273548"]}
+  ],
+  "hand": {"size": 4, "draw_rule": "weighted_by_species_share"},
+  "turn": {"plays_max": 2, "substrate_offer": 3, "rounds": 8, "event_rounds": [4, 7]},
+  "tutorial": {
+    "mode": "force_hand",
+    "free_from_round": 4,
+    "rounds": {
+      "1": {"hand": ["B1", "E1", "A1", "B2"], "hint": "先打出「淀粉发酵」：双歧把淀粉拆开，吐出乙酸。记住——乙酸是丁丁的食物。"},
+      "2": {"hand": ["B1", "D1", "A1", "E1"], "hint": "连锁示范：先「淀粉发酵」、再「乙酸转丁酸」。上一张的产物正好是下一张的底物，「生态连锁」就会触发。"},
+      "3": {"hand": ["D1", "D2", "B1", "E1"], "hint": "接着上回合的丁酸：「乙酸转丁酸」→「上皮供能」，丁酸喂给上皮、城墙变厚——三步凑齐就是「乙酸接力」链。若提示缺乙酸，先打「淀粉发酵」补上。"}
+    }
+  },
+  "scale_key": {"levels": ["molecule", "cell", "city", "host"], "host_interactive": false},
+  "start_pool": {"acetate": 0, "butyrate": 0, "generic": 1, "mucus": 2, "barrier": 40}
+}

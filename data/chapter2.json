@@ -1,0 +1,1604 @@
+{
+ "id": "ch2",
+ "title": "第二章 城墙与巡逻队",
+ "version": "2.2",
+ "author": "策划师",
+ "start": "c2_0101",
+ "meta": {
+  "chapter": 2,
+  "expected_minutes": 13,
+  "audience": "18-35 岁公众",
+  "stats_note": "三桥数值是玩法场景内部状态（barrier/immune/brain），结算后折算进 GameState 三项 balance/barrier/stress，不新增全局数值键。",
+  "mechanism_chain": "本章机制主链：三桥同源（短链脂肪酸/免疫细胞/神经信号互相牵制）→ 免疫双向（40-70 区间）→ 脑轴双向（作息↔天气）。复述检查节点：c2_0316。天灾：油雨回流＋永夜。",
+  "evidence_rule": "本章引用动物实验的台词已加 tags:[\"动物实验\"]；S15/S20/S21 为小鼠研究，卡片均已标注。",
+  "disclaimer": "本作是科普作品，不构成医疗建议。持续腹痛、便血、体重下降、持续发热等症状请及时就医。",
+  "playable_note": "玩法 bridge_balance 待工程师实现；visual_thresholds 为三桥视觉状态唯一数据源（场景/美术规范/qa 断言同读）。",
+  "interaction_note": "夜班投柴改为真取舍（守班次 or 夜里加投），S15 动物实验口径保留；玩法面板与失误统计已移除。"
+ },
+ "characters": {
+  "narrator": {
+   "name": "旁白",
+   "color": "neutral"
+  },
+  "dingding": {
+   "name": "丁丁",
+   "color": "green"
+  },
+  "shuangqi": {
+   "name": "双歧",
+   "color": "green"
+  },
+  "ani": {
+   "name": "阿拟",
+   "color": "cyan"
+  },
+  "daai": {
+   "name": "大埃",
+   "color": "cyan",
+   "note": "中性居民，禁止红橙有害色编码"
+  },
+  "patrol": {
+   "name": "巡逻队",
+   "color": "cyan"
+  }
+ },
+ "scenes": {
+  "micro_city": "菌城 全景",
+  "micro_bridge": "菌城 三桥",
+  "micro_wall": "城墙 城墙根",
+  "micro_ferment": "发酵区"
+ },
+ "nodes": {
+  "c2_0101": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "油雨停了三天，粮船一艘没来。菌城的账本翻到最后一页：存货还够烧七天的火，七天之后，全城的灶都要冷。",
+   "science_card": "S11",
+   "next": "c2_0102",
+   "scene_kind": "micro"
+  },
+  "c2_0102": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "我管了三年粮，头一回见账这么薄。新纤维进不来，发酵锅只能小火慢炖——炖出来的酸少一半，修桥的料跟着断顿。",
+   "science_card": "S11",
+   "hotspots": [
+    {
+     "id": "hs_pot",
+     "rect": [
+      880,
+      300,
+      240,
+      200
+     ],
+     "label": "查发酵锅",
+     "required": true
+    }
+   ],
+   "next": "c2_0103",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0103": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_ferment",
+   "text": "锅不背这个锅。料不够粗，我拆解台空转——大分子进不来，我拆什么？把进料管给我疏通，桥上的活儿我一小时给你理顺。",
+   "science_card": "S11",
+   "next": "c2_0104",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0104": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "天没有亮。不是阴，是永夜——天文台认过三次「黎明」，三次都是误报。城里的钟开始走慢，发酵锅的蒸汽一柱比一柱矮。",
+   "science_card": "S15",
+   "hotspots": [
+    {
+     "id": "hs_night",
+     "rect": [
+      300,
+      80,
+      680,
+      220
+     ],
+     "label": "望天幕：没有黎明",
+     "required": true
+    }
+   ],
+   "next": "c2_0105",
+   "scene_kind": "micro"
+  },
+  "c2_0105": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "永夜不是闹着玩的。动物实验里，喂食时间一乱，菌群的作息表跟着翻——人身上是否一样还在查。可锅不会等你查完。（动物实验）",
+   "science_card": "S15",
+   "next": "c2_0106",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0106": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "那就按乱班排：能白天发酵的赶白天，夜班减产但不停车。把节律当资源用，别当灾。各队报损耗，我来排班。",
+   "science_card": "S15",
+   "next": "c2_0107",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0107": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "text": "排班表贴出去不到一炷香，三座桥同时响了：屏障桥在渗水，免疫桥的巡逻烧过了头，脑轴桥的信号灯灭了两格。哪座先救，钟不等人。",
+   "science_card": "S20",
+   "hotspots": [
+    {
+     "id": "hs_br_barrier",
+     "rect": [
+      120,
+      420,
+      260,
+      160
+     ],
+     "label": "查屏障桥：渗水",
+     "required": true
+    },
+    {
+     "id": "hs_br_immune",
+     "rect": [
+      510,
+      420,
+      260,
+      160
+     ],
+     "label": "查免疫桥：巡逻过热",
+     "required": true
+    },
+    {
+     "id": "hs_br_brain",
+     "rect": [
+      900,
+      420,
+      260,
+      160
+     ],
+     "label": "查脑轴桥：信号断续",
+     "required": true
+    }
+   ],
+   "next": "c2_0110",
+   "scene_kind": "micro"
+  },
+  "c2_0110": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "点不够，只够先查一座。我的排序是屏障优先——墙漏了，神仙难救；但调度台今天归你，你说了算：先查哪座？",
+   "choices": [
+    {
+     "text": "屏障桥——墙在渗，等不得。",
+     "next": "c2_0110a"
+    },
+    {
+     "text": "免疫桥——巡逻过热，怕它先炸。",
+     "next": "c2_0110b"
+    },
+    {
+     "text": "脑轴桥——信号断了，全城是瞎的。",
+     "next": "c2_0110c"
+    }
+   ],
+   "pose": "command",
+   "scene_kind": "micro"
+  },
+  "c2_0111": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_bridge",
+   "text": "先查哪座都一样——坏消息总会到齐。看墙：黏液薄了一指，上皮的紧密连接一条条松开。点一条松的，你亲眼看它怎么漏。",
+   "science_card": "S20",
+   "hotspots": [
+    {
+     "id": "hs_tight",
+     "rect": [
+      420,
+      260,
+      180,
+      160
+     ],
+     "label": "点一条松开的紧密连接",
+     "required": true
+    }
+   ],
+   "next": "c2_0112",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r07",
+   "speech_run_start": false
+  },
+  "c2_0112": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "这就是我说的账：料断顿，墙的活儿就停。短链脂肪酸产得少，黏液补不上，紧密连接只能靠老本撑——老本，是吃一天少一天的。",
+   "science_card": "S11",
+   "next": "c2_0113",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0113": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "text": "免疫桥的频道突然全城插播：巡逻队没请示，集体出动了。他们检测到可疑信号，动作比调度台的批复快——这正是要命的地方。",
+   "next": "c2_0114",
+   "scene_kind": "micro"
+  },
+  "c2_0114": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "scene": "micro_bridge",
+   "text": "巡逻队第 7 队报告：城墙外检测到高活性可疑信号，威胁评级未定。申请警戒拉满、一级待战——请批示。",
+   "science_card": "S12",
+   "choices": [
+    {
+     "text": "批准拉满：宁紧勿松。",
+     "next": "c2_0115a"
+    },
+    {
+     "text": "稳在二级，加派观察哨，二十四小时盯报。",
+     "next": "c2_0115b"
+    }
+   ],
+   "scene_kind": "micro"
+  },
+  "c2_0116": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "墙在渗、巡逻在烧、信号在断——三座桥，用的是同一批料、同一批人。你手里那四个点，分给谁，谁就多活一晚。",
+   "science_card": "S11",
+   "next": "c2_0117",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0117": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "信号时断时续。上头神经一紧，塔顶乱放的信号分子就多——菌群听得见，但听不清。这一桥的病根在上游，不在塔里。",
+   "science_card": "S13",
+   "next": "c2_0118",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0118": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "text": "三座桥的警报在调度台上叠成一片。桥要用料、巡逻要人、信号要塔——批文永远只有一张。走近调度台，四个点，自己分。",
+   "hotspots": [
+    {
+     "id": "hs_console",
+     "rect": [
+      500,
+      480,
+      280,
+      170
+     ],
+     "label": "走近调度台",
+     "required": true
+    }
+   ],
+   "next": "c2_0119",
+   "scene_kind": "micro"
+  },
+  "c2_0119": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "调度台交给你。四个点，自己分。",
+   "next": "c2_0300",
+   "pose": "command",
+   "scene_kind": "micro"
+  },
+  "c2_0300": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "action": "gameplay",
+   "gameplay_id": "bridge_balance_intro",
+   "return_node": "c2_0310",
+   "text": "【三桥调度】每回合 4 个调度点，分给三座桥。修哪座，另两座就得等。",
+   "next": "c2_0310",
+   "scene_kind": "micro"
+  },
+  "c2_0310": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "text": "桥稳了一点：黏液在回填，产酸在恢复，但没有一座是满的。",
+   "science_card": "S20",
+   "next": "c2_0311",
+   "scene_kind": "micro"
+  },
+  "c2_0311": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "三座桥一起稳下来，但有一座我必须按住——免疫桥。它的哨兵最能打，也最容易打红眼：警戒越线，先遭殃的是运粮队。",
+   "science_card": "S12",
+   "next": "c2_0312",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0312": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_bridge",
+   "text": "不懂。哨兵越猛越安全，这不是常识吗？巡逻队刚递了申请：把免疫桥顶到 80，一步到位——你批不批？",
+   "science_card": "S12",
+   "choices": [
+    {
+     "text": "批准顶到 80——猛药治快病。",
+     "next": "c2_0312a"
+    },
+    {
+     "text": "按住，稳在带内，加双岗盯梢。",
+     "next": "c2_0312b"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0313": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "action": "drag_drop",
+   "drag_id": "d_mucus",
+   "text": "墙也一样。黏液不是糊得越厚越好——厚死的墙不换气，菌和上皮都闷得慌。上手：把两块牌拖进它们该在的位置，砌一堵会呼吸的墙。",
+   "science_card": "S20",
+   "fallback_choices": [
+    {
+     "text": "（透气牌归呼吸墙，封死料进弃料槽）",
+     "next": "c2_0314"
+    },
+    {
+     "text": "（把封死的料也砌了上去）",
+     "next": "c2_0313h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r08",
+   "speech_run_start": false
+  },
+  "c2_0314": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "text": "这话我们工程师早说过。",
+   "next": "c2_0315",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0315": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "产酸还是不够。长期这样，上皮吃不饱，谁都撑不住——夜班的锅更难，火候差一拍，酸就少一成。今晚你来投柴。",
+   "science_card": "S11",
+   "next": "c2_0315r",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0316": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "text": "考考你：三座桥为什么总是修不过来？",
+   "choices": [
+    {
+     "text": "三座桥共用一批料、一批人。",
+     "next": "c2_0316a"
+    },
+    {
+     "text": "巡逻队偷懒了。",
+     "next": "c2_0316h"
+    },
+    {
+     "text": "桥修得不够多。",
+     "next": "c2_0316h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": false
+  },
+  "c2_0316a": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "答对了。料出一口锅，人是一批人——这就是三桥难修的原因。",
+   "science_card": "S11",
+   "next": "c2_0317",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0316h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "顺序不对。想想：料和人，是不是从同一锅发酵汤里出来的？",
+   "science_card": "S11",
+   "next": "c2_0316",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": true
+  },
+  "c2_0317": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "雨小了。黏液层上的裂缝还在。",
+   "science_card": "S20",
+   "hotspots": [
+    {
+     "id": "hs_crack",
+     "rect": [
+      420,
+      380,
+      240,
+      160
+     ],
+     "label": "点裂缝：还没长好",
+     "required": true
+    }
+   ],
+   "next": "c2_0401",
+   "scene_kind": "micro"
+  },
+  "c2_0401": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_wall",
+   "text": "永夜第三天，城墙根点起火把。大埃又开讲了——这回卖「永夜求生包」。",
+   "next": "c2_0402",
+   "scene_kind": "micro"
+  },
+  "c2_0402": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_wall",
+   "text": "各位看墙！屏障有缝！毒气全从缝里进城——你们累的痒的，全是缝的错！",
+   "science_card": "S20",
+   "next": "c2_0403",
+   "scene_kind": "micro"
+  },
+  "c2_0403": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "治法也简单：我的「封墙套餐」，今晚下单今晚糊上！",
+   "science_card": "S10",
+   "next": "c2_0404",
+   "scene_kind": "micro"
+  },
+  "c2_0404": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "又说缝。",
+   "choices": [
+    {
+     "text": "有缝不假。但屏障通透性增加只和部分疾病相关；「肠漏」怎么测、算不算独立诊断，还没有共识。",
+     "next": "c2_0405"
+    },
+    {
+     "text": "那全城都得查一遍漏不漏！",
+     "next": "c2_0406"
+    },
+    {
+     "text": "买！封墙套餐来一套！",
+     "next": "c2_0407"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r02",
+   "speech_run_start": false
+  },
+  "c2_0405": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "……行，严谨点讲，这缝确实还没定论。",
+   "science_card": "S10",
+   "next": "c2_0410",
+   "scene_kind": "micro"
+  },
+  "c2_0406": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "对对对，全城都查！查完来买套餐！",
+   "next": "c2_0406h",
+   "scene_kind": "micro"
+  },
+  "c2_0406h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）「肠漏」在人体里怎么测、算不算病，你查到依据了吗？",
+   "science_card": "S10",
+   "next": "c2_0404",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r02",
+   "speech_run_start": true
+  },
+  "c2_0407": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "糊墙找我！一桶就够！",
+   "next": "c2_0407h",
+   "scene_kind": "micro"
+  },
+  "c2_0407h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）屏障是几层结构？一桶东西能全修吗？",
+   "science_card": "S20",
+   "next": "c2_0404",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0410": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "说个准的！我这「快乐菌」，吃一撮，塔顶心情立刻放晴！",
+   "science_card": "S14",
+   "next": "c2_0411",
+   "scene_kind": "micro"
+  },
+  "c2_0411": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "全城都试过，试过的都说好！",
+   "science_card": "S14",
+   "next": "c2_0412",
+   "scene_kind": "micro"
+  },
+  "c2_0412": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "「都说好」……",
+   "choices": [
+    {
+     "text": "菌群与情绪的证据以动物实验和关联研究为主，还不足以当治疗手段，更不能替代规范诊疗。",
+     "next": "c2_0413"
+    },
+    {
+     "text": "真的假的？给我也来一撮。",
+     "next": "c2_0414"
+    },
+    {
+     "text": "几千个邻居说好，应该靠谱吧？",
+     "next": "c2_0415"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r03",
+   "speech_run_start": false
+  },
+  "c2_0413": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "……你这菌怎么什么都知道。行，换个话题。",
+   "science_card": "S14",
+   "next": "c2_0420",
+   "scene_kind": "micro"
+  },
+  "c2_0414": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "对吧！「快乐菌」卖爆了！",
+   "next": "c2_0414h",
+   "scene_kind": "micro"
+  },
+  "c2_0414h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）邻居们「说有效」，算随机对照试验吗？",
+   "science_card": "S14",
+   "next": "c2_0412",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r03",
+   "speech_run_start": true
+  },
+  "c2_0415": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "当然靠谱！好评如潮！",
+   "next": "c2_0415h",
+   "scene_kind": "micro"
+  },
+  "c2_0415h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）别人说好，和「研究证明有效」是一回事吗？",
+   "science_card": "S14",
+   "next": "c2_0412",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0420": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "那巡逻队呢！人越多越猛越好，这个总没错吧！",
+   "science_card": "S12",
+   "next": "c2_0421",
+   "scene_kind": "micro"
+  },
+  "c2_0421": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "越多越猛？",
+   "choices": [
+    {
+     "text": "不是。免疫要的是平衡。菌群还参与训练免疫耐受——不过这部分很多证据来自动物实验。",
+     "next": "c2_0422"
+    },
+    {
+     "text": "那就把巡逻队扩编到最多！",
+     "next": "c2_0423"
+    },
+    {
+     "text": "多吃点，队伍就壮了？",
+     "next": "c2_0424"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r04",
+   "speech_run_start": false
+  },
+  "c2_0422": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "tags": [
+    "动物实验"
+   ],
+   "text": "免疫不是越高越好。免疫细胞拉满警戒的时候，打的是自己人。",
+   "science_card": "S12",
+   "next": "c2_0430",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0423": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "对！越补越强，强到百病不侵！",
+   "next": "c2_0423h",
+   "scene_kind": "micro"
+  },
+  "c2_0423h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）想想城墙根那支巡逻队——警戒拉满时，它在打谁？",
+   "science_card": "S12",
+   "next": "c2_0421",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r04",
+   "speech_run_start": true
+  },
+  "c2_0424": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "吃点补剂，巡逻队嗖嗖涨！",
+   "next": "c2_0424h",
+   "scene_kind": "micro"
+  },
+  "c2_0424h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）免疫是「更强」好，还是「更平衡」好？",
+   "science_card": "S12",
+   "next": "c2_0421",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0430": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "行行行，那你听好——塔顶的情绪，全是我们说了算！指哪想哪！",
+   "science_card": "S13",
+   "next": "c2_0431",
+   "scene_kind": "micro"
+  },
+  "c2_0431": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "……指挥？",
+   "choices": [
+    {
+     "text": "是双向的多条通路，不是单向操控。而且人体上的因果证据还很有限。",
+     "next": "c2_0432"
+    },
+    {
+     "text": "塔顶不开心，是我们在控制它？",
+     "next": "c2_0433"
+    },
+    {
+     "text": "听着挺玄，先信了再说。",
+     "next": "c2_0434"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r05",
+   "speech_run_start": false
+  },
+  "c2_0432": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "……你今天是来上课的吧。",
+   "science_card": "S13",
+   "next": "c2_0440",
+   "scene_kind": "micro"
+  },
+  "c2_0433": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "对！塔顶的情绪全是我们说了算！",
+   "next": "c2_0433h",
+   "scene_kind": "micro"
+  },
+  "c2_0433h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）脑轴是双向调节，还是单向操控？证据来自人还是动物？",
+   "science_card": "S13",
+   "next": "c2_0431",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r05",
+   "speech_run_start": true
+  },
+  "c2_0434": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "玄不玄的不重要，有用就行！",
+   "next": "c2_0434h",
+   "scene_kind": "micro"
+  },
+  "c2_0434h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）「有用」要用什么来证明？",
+   "science_card": "S13",
+   "next": "c2_0431",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0440": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "最后一发！「永夜求生包」——一瓶下去，黏液比新的还厚！",
+   "science_card": "S20",
+   "next": "c2_0441",
+   "scene_kind": "micro"
+  },
+  "c2_0441": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "一瓶补一堵墙？",
+   "choices": [
+    {
+     "text": "屏障靠黏液层、上皮紧密连接和免疫一起撑。代谢产物还会进血液参与全身调节——一瓶东西替代不了整体。",
+     "next": "c2_0442"
+    },
+    {
+     "text": "那买哪款最有效？",
+     "next": "c2_0443"
+    },
+    {
+     "text": "反正是菌，多吃点没坏处吧？",
+     "next": "c2_0444"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r06",
+   "speech_run_start": false
+  },
+  "c2_0442": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "……行吧各位，今天先到这儿，收摊了。",
+   "science_card": "S11",
+   "next": "c2_0450",
+   "scene_kind": "micro"
+  },
+  "c2_0443": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "最贵那款！贵有贵的道理！",
+   "next": "c2_0443h",
+   "scene_kind": "micro"
+  },
+  "c2_0443h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）贵，和「有证据」是一回事吗？",
+   "science_card": "S11",
+   "next": "c2_0441",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r06",
+   "speech_run_start": true
+  },
+  "c2_0444": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "对！反正吃点没坏处！",
+   "next": "c2_0444h",
+   "scene_kind": "micro"
+  },
+  "c2_0444h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）屏障由几层组成？单靠一瓶补剂够吗？",
+   "science_card": "S20",
+   "next": "c2_0441",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0450": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_wall",
+   "text": "夜市散了。大埃临走塞给你一张「永夜折扣券」。",
+   "next": "c2_0451",
+   "scene_kind": "micro"
+  },
+  "c2_0451": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "永夜最深的一夜到了。塔顶的光，只剩一丝。",
+   "science_card": "S15",
+   "hotspots": [
+    {
+     "id": "hs_lastlight",
+     "rect": [
+      480,
+      60,
+      320,
+      160
+     ],
+     "label": "看塔顶最后一丝光",
+     "required": true
+    }
+   ],
+   "next": "c2_0460",
+   "scene_kind": "micro"
+  },
+  "c2_0460": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "地鸣。整座城在抖，存货从架上震下来。",
+   "next": "c2_0461",
+   "scene_kind": "micro"
+  },
+  "c2_0461": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "text": "误报连发！免疫细胞分不清敌我，申请停火自查！",
+   "science_card": "S12",
+   "next": "c2_0462",
+   "scene_kind": "micro"
+  },
+  "c2_0462": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "产酸跌到冰点。再熬下去，我这锅就熄火了。",
+   "science_card": "S11",
+   "hotspots": [
+    {
+     "id": "hs_pot_cold",
+     "rect": [
+      880,
+      300,
+      240,
+      200
+     ],
+     "label": "查发酵锅：只剩余温",
+     "required": true
+    }
+   ],
+   "next": "c2_0463",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0463": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "都稳住。压到最小火，护住厌氧的种子菌——菌种在，城就在。",
+   "next": "c2_0464",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0464": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "清点完了：料只剩一箱，人就这几个。补墙和安顿居民，今天只能选一头。",
+   "science_card": "S20",
+   "choices": [
+    {
+     "text": "先补墙：料全填进裂缝，墙顶住再说。",
+     "effects": {
+      "stats": {
+       "barrier": 8,
+       "balance": -2,
+       "stress": 4
+      }
+     },
+     "next": "c2_0464a"
+    },
+    {
+     "text": "先分粮：护住居民和菌种，墙漏就漏。",
+     "effects": {
+      "stats": {
+       "balance": 8,
+       "barrier": -2,
+       "stress": -4
+      }
+     },
+     "next": "c2_0464b"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0464a": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "science_card": "S20",
+   "text": "料都填进缝里，墙一夜没渗——可粮袋见了底，名单上划掉两个名字，怨气顶着城墙。",
+   "next": "c2_0470",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0464b": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "science_card": "S20",
+   "text": "粥熬稀了，人人有份。墙那头空了手：渗水顺着缝往里爬，黏液一天比一天薄。",
+   "next": "c2_0470",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0470": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_bridge",
+   "text": "光靠我们撑不住。产酸跟不上，上皮饿着，桥一座座断。",
+   "science_card": "S13",
+   "next": "c2_0471",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0471": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "text": "如果屏障开始渗血、宿主一天天塌下去——那就不是我们修得了的，得让他去找真正的修城师。",
+   "science_card": "S10",
+   "choices": [
+    {
+     "text": "补剂是我们的活，治病是医生的活。",
+     "next": "c2_0472"
+    },
+    {
+     "text": "先报塔顶：这不是补黏液能解决的。",
+     "next": "c2_0472"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0472": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "嗯。我们能补黏液、会发酵，但替代不了医生。这话得说清楚。",
+   "next": "c2_0473",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0473": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "text": "（天象）永夜，终于退了。",
+   "science_card": "S15",
+   "next": "c2_0480",
+   "scene_kind": "micro"
+  },
+  "c2_0480": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "雨停了，天也亮了。城墙还漏着，但居民们都在。",
+   "hotspots": [
+    {
+     "id": "hs_dawn",
+     "rect": [
+      240,
+      80,
+      800,
+      220
+     ],
+     "label": "看晨光下的菌城",
+     "required": true
+    }
+   ],
+   "next": "c2_0481",
+   "scene_kind": "micro"
+  },
+  "c2_0481": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "先别急着修桥。让塔顶喘口气，菌群重新长回来——稳态是养出来的。",
+   "science_card": "S11",
+   "next": "c2_0490",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0490": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "text": "（章末）第二章 完",
+   "next": "c2_0499",
+   "scene_kind": "micro"
+  },
+  "c2_0499": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "action": "ending",
+   "ending_id": "ch2_end",
+   "text": "第二章 完",
+   "next": "",
+   "scene_kind": "micro"
+  },
+  "c2_0110a": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "text": "墙这边：黏液层薄了一指，上皮的紧密连接一条条在松。产酸跟不上，补墙的原料就断顿——这条链断在灶上，不在墙上。",
+   "science_card": "S20",
+   "next": "c2_0111",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r07",
+   "speech_run_start": true
+  },
+  "c2_0110b": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "text": "报告：巡逻队出动率百分之百，误报率同步上升——粮车已挨两记误伤。警戒若再升一级，就要自己人打自己人了。",
+   "science_card": "S12",
+   "next": "c2_0111",
+   "scene_kind": "micro"
+  },
+  "c2_0110c": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "信号塔时断时续。上头神经一紧，放出来的信号分子就乱——菌群听得见，但听不清，全城像蒙着耳朵在打仗。",
+   "science_card": "S13",
+   "next": "c2_0111",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0115a": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "警报拉满的代价当天就到：炎症因子满天飞，巡逻队见谁咬谁，粮车挨了三记误伤。免疫从来不是越高越好——它是双刃的。",
+   "science_card": "S12",
+   "next": "c2_0116",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0115b": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "二级警戒顶住了这一晚，可疑信号没有再逼近——但观察哨的记录里，它也没走远。省下的炎症，换成了一根悬着的弦。",
+   "science_card": "S12",
+   "next": "c2_0116",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0312a": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "顶上去了，代价当天到账：警戒越带 10 点，巡逻队见粮车就拦——桥值被打回 65，还搭上三车粮。免疫是火力，不是存款。",
+   "science_card": "S12",
+   "next": "c2_0313",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r08",
+   "speech_run_start": true
+  },
+  "c2_0312b": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "稳在带内。可疑信号当晚没再逼近——但观察哨的记录上，它也没走远。省下的炎症，换成一根悬着的弦：盯着，别松。",
+   "science_card": "S12",
+   "next": "c2_0313",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0313h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "反了——把封死的料砌上去，墙是厚了，气也断了。会呼吸的墙是内层致密挡菌、外层松软换气。重来一次。",
+   "science_card": "S20",
+   "next": "c2_0313",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0315r": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "science_card": "S15",
+   "text": "夜班投柴。夜里加投，火旺、产量赶得上；可作息一乱，天亮头班锅就要等人。（动物实验）",
+   "choices": [
+    {
+     "text": "守住班次，天亮再投。",
+     "effects": {
+      "stats": {
+       "balance": 8,
+       "barrier": -2,
+       "stress": -6
+      }
+     },
+     "next": "c2_0315ra"
+    },
+    {
+     "text": "夜里加投，先把产量赶出来。",
+     "effects": {
+      "stats": {
+       "barrier": 8,
+       "balance": -2,
+       "stress": 6
+      }
+     },
+     "next": "c2_0315rh"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0315rh": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "science_card": "S15",
+   "text": "夜里加投，产量赶上了，墙也厚一档——可钟被拨乱，名单跟着晃，压力欠下了一笔。（动物实验）",
+   "next": "c2_0316",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c2_0315ra": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "science_card": "S15",
+   "text": "班次守住，酶按点上工——名单站得住，压力也降。夜里这一炉没开，墙就薄一档。（动物实验）",
+   "next": "c2_0316",
+   "pose": "talk",
+   "scene_kind": "micro"
+  }
+ },
+ "gameplay": {
+  "bridge_balance_intro": {
+   "type": "bridge_balance",
+   "title": "三桥调度",
+   "intro": "每回合 4 个调度点，分给三座桥。修哪座，另两座就得等。免疫桥要留在 40-70 区间，不是越高越好。",
+   "rounds": 5,
+   "points_per_round": 4,
+   "repair_per_point": 6,
+   "bridges": {
+    "barrier": {
+     "name": "屏障桥",
+     "init": 55,
+     "floor": 25
+    },
+    "immune": {
+     "name": "免疫桥",
+     "init": 45,
+     "band": [
+      40,
+      70
+     ],
+     "overload_penalty": 4
+    },
+    "brain": {
+     "name": "脑轴桥",
+     "init": 40,
+     "floor": 25
+    }
+   },
+   "events": [
+    {
+     "id": "e_night_work",
+     "name": "永夜不退",
+     "text": "上头又熬了个通宵，塔顶信号乱，守墙的一个个打着哈欠。",
+     "effects": {
+      "barrier": -8,
+      "brain": -4
+     }
+    },
+    {
+     "id": "e_cold",
+     "name": "外敌入城",
+     "text": "一队不明病原贴上了城墙，巡逻队全线压上。",
+     "effects": {
+      "immune": -16
+     }
+    },
+    {
+     "id": "e_fatty",
+     "name": "油雨回流",
+     "text": "没化开的油膜又厚了一层，糊住粮道，补墙的料上不来。",
+     "effects": {
+      "barrier": -12
+     }
+    },
+    {
+     "id": "e_allergy",
+     "name": "误报来袭",
+     "text": "巡逻队冲进街区，把自家粮仓当成了敌营。",
+     "effects": {
+      "immune": 9,
+      "brain": -3
+     }
+    },
+    {
+     "id": "e_report",
+     "name": "乌云压顶",
+     "text": "塔顶乌云不散，全城发毛，城墙上的守望松了手。",
+     "effects": {
+      "barrier": -8,
+      "brain": -4
+     }
+    },
+    {
+     "id": "e_crowd",
+     "name": "震后小股敌袭",
+     "text": "地鸣震开几道缝，小股病原钻进来，巡逻队练了练手。",
+     "effects": {
+      "brain": -4,
+      "immune": 4
+     }
+    }
+   ],
+   "rules": {
+    "immune_band_min": 40,
+    "immune_band_max": 70,
+    "overload_penalty": 4,
+    "all_bridge_floor": 25
+   },
+   "targets": {
+    "min_bridge": 35,
+    "immune_in_band": true
+   },
+   "visual_thresholds": {
+    "barrier_seep": 40,
+    "barrier_break": 30,
+    "immune_warn": 70,
+    "immune_overload": 80,
+    "immune_low": 40,
+    "brain_dim": 40,
+    "note": "三桥视觉状态唯一数据源：场景/美术规范/qa断言表同读此表；桥值下限 25 保证破门(<30)可触发。",
+    "immune_rail": {
+     "axis": "immune",
+     "slot_from": 0,
+     "slot_to": 100,
+     "slide_expr": "t = clamp(immune, 0, 100) / 100   # 滑块中心位置占槽长的比例",
+     "segments": [
+      {
+       "id": "lost",
+       "name": "失守",
+       "from": 0,
+       "to": 40,
+       "t0": 0.0,
+       "t1": 0.4
+      },
+      {
+       "id": "steady",
+       "name": "稳当",
+       "from": 40,
+       "to": 70,
+       "t0": 0.4,
+       "t1": 0.7
+      },
+      {
+       "id": "lockdown",
+       "name": "封锁",
+       "from": 70,
+       "to": 100,
+       "t0": 0.7,
+       "t1": 1.0
+      }
+     ],
+     "overload_mark": {
+      "name": "反噬线",
+      "value": 80,
+      "t": 0.8
+     },
+     "note": "三段分界直接取 immune_low=40 / immune_warn=70，反噬线取 immune_overload=80；不另拍数。滑块不发光，靠铜箍材质与槽位读数表达档位。"
+    }
+   },
+   "on_complete": {
+    "effects": {
+     "stats": {
+      "barrier": 4,
+      "balance": 3,
+      "stress": -3
+     }
+    }
+   },
+   "on_fail": {
+    "effects": {
+     "stats": {
+      "balance": -3,
+      "barrier": -2,
+      "stress": 5
+     }
+    },
+    "note": "不惩罚重开，只让代价可见"
+   },
+   "scfa": {
+    "init": 8,
+    "per_round": 6,
+    "cap": 60,
+    "note": "每回合开始自动产酸；技能消耗，调度点免费"
+   },
+   "abilities": [
+    {
+     "id": "dingding_wall",
+     "name": "丁丁 · 补墙",
+     "owner": "dingding",
+     "cost": 3,
+     "cooldown": 2,
+     "effects": {
+      "barrier": 12
+     },
+     "desc": "紧急修补屏障桥 +12"
+    },
+    {
+     "id": "shuangqi_ferment",
+     "name": "双歧 · 发酵",
+     "owner": "shuangqi",
+     "cost": 2,
+     "cooldown": 1,
+     "effects": {
+      "scfa": 6
+     },
+     "desc": "本回合额外产酸 +6（净收益 +4）"
+    },
+    {
+     "id": "ani_clear",
+     "name": "阿拟 · 清障",
+     "owner": "ani",
+     "cost": 2,
+     "cooldown": 2,
+     "effects": {
+      "event_dampen": 0.5
+     },
+     "desc": "本回合事件卡的负面效果减半"
+    },
+    {
+     "id": "daai_cover",
+     "name": "大埃 · 顶班",
+     "owner": "daai",
+     "cost": 4,
+     "cooldown": 3,
+     "effects": {
+      "barrier": 6,
+      "immune": 16,
+      "brain": 6
+     },
+     "risk": {
+      "if_stat": "immune",
+      "op": ">",
+      "value": 80,
+      "penalty": {
+       "barrier": -8
+      },
+      "note": "炎症反噬：屏障 -8"
+     },
+     "desc": "三桥 +6，免疫桥额外 +10；免疫超过 80 会反噬"
+    }
+   ],
+   "ability_note": "消耗表用于三桥 HUD 技能按钮；3/2/2/4 为定稿值，替换美术占位。"
+  },
+  "drag_drops": {
+   "d_mucus": {
+    "title": "会呼吸的墙",
+    "cards": [
+     {
+      "id": "vent",
+      "label": "透气牌",
+      "target_zone": "breathe"
+     },
+     {
+      "id": "seal",
+      "label": "封死牌",
+      "target_zone": "scrap"
+     }
+    ],
+    "zones": [
+     {
+      "id": "breathe",
+      "label": "会呼吸的墙"
+     },
+     {
+      "id": "scrap",
+      "label": "弃料槽"
+     }
+    ],
+    "on_done": "c2_0314",
+    "on_fail_hint": "透气归呼吸墙，封死的料进弃料槽——别砌反了。"
+   }
+  }
+ },
+ "science_cards": {
+  "S10": {
+   "title": "「肠漏」不是万能诊断",
+   "text": "肠屏障通透性增加确实与部分疾病相关。但在人类中，「leaky gut」怎么测量、诊断标准是什么、临床意义有多大，目前都还没有定论，不能当作独立诊断，更不能当「百病之源」。",
+   "evidence": "D",
+   "sources": [
+    "S10"
+   ],
+   "unlock_rebut": "rebut_1",
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "通透性变化真实存在，但「肠漏」不是独立诊断，解释不了所有症状。",
+   "oneline": "肠漏是现象，不是诊断。"
+  },
+  "S14": {
+   "title": "肠脑轴不是「情绪遥控器」",
+   "text": "菌群与中枢神经系统之间有多条通路，研究多来自动物实验与人群关联分析。目前证据不足以支持「益生菌能治疗抑郁/焦虑」这类说法，心理问题仍需规范诊疗。",
+   "evidence": "D",
+   "sources": [
+    "S13",
+    "S14"
+   ],
+   "unlock_rebut": "rebut_2",
+   "animal_note": true,
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "机制综述；不能推出情绪问题能靠调菌解决。",
+   "oneline": "神经系统也在和菌群对话。"
+  },
+  "S12": {
+   "title": "免疫不是越高越好",
+   "text": "菌群参与免疫系统发育与免疫耐受的建立。动物实验显示，特定梭菌可诱导结肠调节性 T 细胞——免疫的价值在于平衡，过强会攻击自身，过弱则易感染。",
+   "evidence": "C",
+   "sources": [
+    "S11",
+    "S12"
+   ],
+   "unlock_rebut": "rebut_3",
+   "animal_note": true,
+   "type": "动物实验（小鼠，pubtype: Journal Article）",
+   "boundary": "小鼠证据；不能推出人吃某种菌就能调好免疫；「增强免疫」≠更健康。",
+   "oneline": "免疫要的是平衡，不是越强越好。（动物实验）"
+  },
+  "S13": {
+   "title": "菌群与大脑：双向，不是操控",
+   "text": "菌群通过迷走神经、内分泌、免疫与代谢物等多条通路与大脑双向沟通。把「肠脑轴」理解成菌群单向操控情绪，是过度解读；人体上的因果证据仍然有限。",
+   "evidence": "D",
+   "sources": [
+    "S13"
+   ],
+   "unlock_rebut": "rebut_4",
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "双向通路 ≠ 菌群操控情绪；人体因果证据仍有限。",
+   "oneline": "肠和脑是双向通信，不是谁遥控谁。"
+  },
+  "S11": {
+   "title": "肠道不是孤岛",
+   "text": "菌群的代谢产物会进入血液循环，参与免疫、代谢与神经系统的调节，这正是「肠-免疫轴」「肠-脑轴」被研究的原因。注意：相关机制多为动物实验证据，人体因果证据仍有限，不能据此自我诊断。",
+   "evidence": "D",
+   "sources": [
+    "S11",
+    "S13"
+   ],
+   "unlock_rebut": "rebut_5",
+   "animal_note": true,
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "相关与互作不等于菌群单向操控免疫；动物与人体证据强度不同。",
+   "oneline": "肠子不是孤岛，和全身通着。"
+  },
+  "S15": {
+   "title": "菌群也有作息表",
+   "text": "小鼠实验显示，菌群组成随昼夜节律波动，宿主作息紊乱会打乱菌群节律与代谢稳态。目前主要证据来自小鼠，人体研究还在积累——但「别熬夜」这件事，先做起来不亏。",
+   "evidence": "C",
+   "sources": [
+    "S15"
+   ],
+   "animal_note": true,
+   "type": "动物实验（小鼠，pubtype: Journal Article）",
+   "boundary": "小鼠实验；人的作息影响仍需人体证据，也不等于熬夜必然致病。",
+   "oneline": "菌群也有作息表。（动物实验）"
+  },
+  "S20": {
+   "title": "黏液不是死墙，是活防线",
+   "text": "结肠黏液分内外两层：内层致密，能借助 ZG16 等分子把细菌隔开一段距离；杯状细胞还在持续补充黏蛋白。黏液是活的防线，不是一堵死砖墙。",
+   "evidence": "C",
+   "sources": [
+    "S20",
+    "S21"
+   ],
+   "animal_note": true,
+   "type": "动物实验（小鼠+体外，pubtype: Journal Article）",
+   "boundary": "小鼠与体外证据；不能推出人靠某种食物就能加固黏液层。",
+   "oneline": "黏液是活的防线，把细菌挡在门外。（动物实验）"
+  },
+  "S2": {
+   "title": "换人不换活：菌群功能冗余",
+   "text": "人体肠道的基因目录里，有大量基因在人群之间反复出现。各人带的菌不一样，但扛的核心功能高度相似——这就是功能冗余：名单可以换人，活还是那些活。",
+   "evidence": "D",
+   "type": "比较研究（宏基因组基因目录，pubtype: Comparative Study）",
+   "boundary": "基因存在不等于在该个体高表达；冗余是群体层面的统计观察，不能推出「少几种菌也没关系」。",
+   "oneline": "换了菌，活还是那些活。",
+   "sources": [
+    "S2"
+   ]
+  },
+  "S21": {
+   "title": "哨兵杯状细胞：黏液是现场补的",
+   "text": "结肠隐窝底部有一批「哨兵」杯状细胞，一旦察觉细菌信号，就通过 Nlrp6 通路快速释放 Muc2 黏蛋白，把入侵者冲出去。黏液层不是刷上去的静态涂层，是随时在现场补的防线。",
+   "evidence": "C",
+   "type": "动物实验（小鼠，pubtype: Journal Article）",
+   "boundary": "小鼠机制证据；不能推出人靠吃某种食物就能加固这道防线。",
+   "oneline": "黏液不是涂层，是随时补的防线。（动物实验）",
+   "sources": [
+    "S21"
+   ]
+  },
+  "S24": {
+   "title": "交叉喂养：一种菌的废物是另一种的口粮",
+   "text": "双歧杆菌先把复杂糖拆成短链酸和单糖，丁酸产生菌再拿这些产物发酵出丁酸。一条链上前后两家互相喂饭，这叫交叉喂养——构筑玩法里「接链」的科学原型就是它。",
+   "evidence": "D",
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "综述性质的机制描述；不能推出「补某一种菌就能补全整条链」。",
+   "oneline": "一种菌的废物，是另一种的口粮。",
+   "sources": [
+    "S24"
+   ],
+   "unlock_rebut": "rebut_chain"
+  }
+ },
+ "references": {
+  "S5": "Koh A, et al. From Dietary Fiber to Host Physiology: Short-Chain Fatty Acids as Key Bacterial Metabolites. Cell. 2016;165:1332-1345. PMID 27259147",
+  "S10": "Camilleri M. Leaky gut: mechanisms, measurement and clinical implications in humans. Gut. 2019;68:1516-1526. PMID 31076401",
+  "S11": "Belkaid Y, Hand TW. Role of the microbiota in immunity and inflammation. Cell. 2014;157:121-141. PMID 24679531",
+  "S12": "Atarashi K, et al. Induction of colonic regulatory T cells by indigenous Clostridium species. Science. 2011;331:337-341. PMID 21205640 (小鼠实验)",
+  "S13": "Cryan JF, et al. The Microbiota-Gut-Brain Axis. Physiol Rev. 2019;99:1877-2013. PMID 31460832",
+  "S14": "Sharon G, et al. The Central Nervous System and the Gut Microbiome. Cell. 2016;167:915-932. PMID 27814521",
+  "S15": "Thaiss CA, et al. Transkingdom control of microbiota diurnal oscillations promotes metabolic homeostasis. Cell. 2014;159:514-529. PMID 25417104 (小鼠实验)",
+  "S20": "Bergström JH, et al. Gram-positive bacteria are held at a distance in the colon mucus by the lectin-like protein ZG16. Proc Natl Acad Sci U S A. 2016;113:13833-13838. PMID 27849619 (动物实验)",
+  "S21": "Birchenough GM, et al. A sentinel goblet cell guards the colonic crypt by triggering Nlrp6-dependent Muc2 secretion. Science. 2016;352:1535-1542. PMID 27339979 (动物实验)",
+  "S2": "Qin J, et al. A human gut microbial gene catalogue established by metagenomic sequencing. Nature. 2010;464(7285):59-65. PMID 20203603",
+  "S24": "Rivière A, Selak M, Lantin D, Leroy F, De Vuyst L. Bifidobacteria and Butyrate-Producing Colon Bacteria: Importance and Strategies for Their Stimulation in the Human Gut. Front Microbiol. 2016;7:979. PMID 27446020"
+ },
+ "ops_note": "v4-C：ch2 操作点 4 处真决策（0110 三选一 / 0114 真选择 / 黏液呼吸拖拽 d_mucus / 免疫配平真选择）+ 三桥调度 + 两个数值取舍点（0315r 夜班投柴、0464 震后清点）。取舍点成对出现：一格往墙、一格往名单，交叉押才两头都过。",
+ "stage_fields": "v1"
+}

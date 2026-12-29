@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "note": "城志页 UI 模板文案与识别色（GDD v4 §B）。属 UI 层，不是剧情数据；策划可改文案，改这里不用动代码。",
+  "labels": {
+    "col_feeds_title": "这一章你喂了什么",
+    "col_feeds_note": "按投喂次数 · 油和糖浆是危险项",
+    "col_duty_title": "谁上工了 · 谁断代了",
+    "col_duty_note": "在岗 %d · 断代 %d · 加成只算在岗",
+    "strain_title": "菌种强度变化 · 相对开局",
+    "col_pitfalls_title": "你踩的坑",
+    "col_pitfalls_note": "来自本章的失误记录",
+    "recap_title": "复述题 · 三道全对才算过关",
+    "recap_pending": "未答",
+    "recap_done": "✓",
+    "extinct_tag": "已断代",
+    "extinct_duty": "它本可以干的活：%s",
+    "extinct_note": "洪水那晚，没人接得住这段墙",
+    "empty_feeds": "这一章还没投过料",
+    "empty_pitfalls": "这一章没有记下失误",
+    "all_alive": "全员在岗 · 本章没有断代",
+    "footer": "把名单带进下一章",
+    "footer_note": "断代不可撤销 · 会被结局记住",
+    "title_format": "城志 · %s",
+    "title_fallback": "城志",
+    "note": "复盘 · 数据来自本章真实操作"
+  },
+  "species_rim": {
+    "dingding": "#B8E62E",
+    "shuangqi": "#7FE8D8",
+    "ani": "#8FCFE8",
+    "daai": "#E8A23C"
+  },
+  "species_duty": {
+    "dingding": "修墙",
+    "shuangqi": "产酸支援",
+    "ani": "清障",
+    "daai": "油膜清理"
+  },
+  "mistake_copy": {
+    "missed_patch": {
+      "title": "漏点没补",
+      "note": "水从缺口进来，墙再厚也没用"
+    },
+    "latent_burst": {
+      "title": "潜伏期没采样",
+      "note": "看不见的那支，先炸了"
+    },
+    "immune_out_of_band": {
+      "title": "免疫拉满过一次",
+      "note": "越界两回合，巡逻队空转"
+    },
+    "evidence_wrong": {
+      "title": "把相关当成了因果",
+      "note": "两条线一起走，不等于一条推着一条"
+    },
+    "no_sample": {
+      "title": "没采样就下判断",
+      "note": "名单是要查的，不是猜的"
+    },
+    "recall_wrong": {
+      "title": "复述题答错",
+      "note": "讲不出来，就是还没懂"
+    }
+  },
+  "recap": [
+    "这座城的地基是什么",
+    "油雨到底坏在哪",
+    "名单几天换一遍说明什么"
+  ],
+  "recap_source": "九道复述题（含答案与干扰项）在 data/chronicle_recap.json，按章取 recap.chX；此列表仅为 ch1 缺省兜底",
+  "epitaph_source": "碑文三行取 data/chronicle_recap.json 的 epitaph.chX；朱砂行取 seal_copy"
+}

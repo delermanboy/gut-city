@@ -1,0 +1,467 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/bridge_balance.gd" id="1_bridge"]
+[ext_resource type="Script" path="res://scripts/gameplay/visual_state.gd" id="2_visual_state"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/bridge_plate_1920.png" id="3_plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/lever_state_up.png" id="4_lever_up"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/lever_state_mid.png" id="5_lever_mid"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/lever_state_down.png" id="6_lever_down"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/lever_shadow.png" id="7_shadow"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/plaque_empty.png" id="8_plaque"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/plaque_empty_hover.png" id="9_plaque_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/plaque_empty_press.png" id="10_plaque_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/seal_empty.png" id="11_seal"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/seal_empty_hover.png" id="12_seal_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/seal_empty_press.png" id="13_seal_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/bar_stone.png" id="14_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/bar_stone_hover.png" id="15_bar_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/bridge/bar_stone_press.png" id="16_bar_p"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty_n"]
+[sub_resource type="StyleBoxEmpty" id="Empty_h"]
+
+[node name="BridgeBalance" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bridge")
+lever_up_tex = ExtResource("4_lever_up")
+lever_mid_tex = ExtResource("5_lever_mid")
+lever_down_tex = ExtResource("6_lever_down")
+plaque_tex = ExtResource("8_plaque")
+plaque_hover_tex = ExtResource("9_plaque_h")
+plaque_press_tex = ExtResource("10_plaque_p")
+seal_tex = ExtResource("11_seal")
+seal_hover_tex = ExtResource("12_seal_h")
+seal_press_tex = ExtResource("13_seal_p")
+bar_tex = ExtResource("14_bar")
+bar_hover_tex = ExtResource("15_bar_h")
+bar_press_tex = ExtResource("16_bar_p")
+
+[node name="VisualState" type="Node" parent="."]
+script = ExtResource("2_visual_state")
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_plate")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EnvTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.02, 0.05, 0.0)
+
+[node name="Weather" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Seep" type="ColorRect" parent="Weather"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.219608, 0.588235, 0.721569, 0.35)
+
+[node name="Break" type="ColorRect" parent="Weather"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.909804, 0.360784, 0.541176, 0.45)
+
+[node name="Rain" type="ColorRect" parent="Weather"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.501961, 0.694118, 1, 0.06)
+
+[node name="Shadows" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="S1" type="TextureRect" parent="Shadows"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 172.0
+offset_top = 543.333
+offset_right = 318.667
+offset_bottom = 574.0
+mouse_filter = 2
+texture = ExtResource("7_shadow")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="S2" type="TextureRect" parent="Shadows"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 528.0
+offset_top = 543.333
+offset_right = 674.667
+offset_bottom = 574.0
+mouse_filter = 2
+texture = ExtResource("7_shadow")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="S3" type="TextureRect" parent="Shadows"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 808.667
+offset_top = 543.333
+offset_right = 955.334
+offset_bottom = 574.0
+mouse_filter = 2
+texture = ExtResource("7_shadow")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Levers" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Barrier" type="Button" parent="Levers"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 141.0
+offset_top = 338.667
+offset_right = 349.667
+offset_bottom = 558.667
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("Empty_n")
+theme_override_styles/hover = SubResource("Empty_n")
+theme_override_styles/pressed = SubResource("Empty_n")
+theme_override_styles/focus = SubResource("Empty_h")
+
+[node name="View" type="TextureRect" parent="Levers/Barrier"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 208.667
+offset_bottom = 220.0
+mouse_filter = 2
+texture = ExtResource("4_lever_up")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Immune" type="Button" parent="Levers"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 497.0
+offset_top = 338.667
+offset_right = 705.667
+offset_bottom = 558.667
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("Empty_n")
+theme_override_styles/hover = SubResource("Empty_n")
+theme_override_styles/pressed = SubResource("Empty_n")
+theme_override_styles/focus = SubResource("Empty_h")
+
+[node name="View" type="TextureRect" parent="Levers/Immune"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 208.667
+offset_bottom = 220.0
+mouse_filter = 2
+texture = ExtResource("4_lever_up")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Brain" type="Button" parent="Levers"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 777.667
+offset_top = 338.667
+offset_right = 986.333
+offset_bottom = 558.667
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("Empty_n")
+theme_override_styles/hover = SubResource("Empty_n")
+theme_override_styles/pressed = SubResource("Empty_n")
+theme_override_styles/focus = SubResource("Empty_h")
+
+[node name="View" type="TextureRect" parent="Levers/Brain"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 208.667
+offset_bottom = 220.0
+mouse_filter = 2
+texture = ExtResource("4_lever_up")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Plaques" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 24.0
+offset_right = 464.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.937255, 0.901961, 0.823529, 1)
+theme_override_colors/font_shadow_color = Color(0.043137, 0.078431, 0.121569, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 31
+text = "三桥调度"
+
+[node name="PointsLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 36.0
+offset_right = -64.0
+offset_bottom = 66.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.894118, 0.839216, 0.737255, 1)
+theme_override_font_sizes/font_size = 17
+text = "第 1 回合 · 点数 4"
+horizontal_alignment = 2
+
+[node name="WeatherPlaque" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 69.333
+offset_right = 330.667
+offset_bottom = 164.666
+mouse_filter = 2
+texture = ExtResource("8_plaque")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="WeatherName" type="Label" parent="WeatherPlaque"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.921569, 0.847059, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.086275, 0.031373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
+text = "今夜"
+vertical_alignment = 1
+
+[node name="WeatherSub" type="Label" parent="WeatherPlaque"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 52.0
+offset_right = 240.0
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.921569, 0.847059, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.086275, 0.031373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 13
+text = "本轮结算前"
+vertical_alignment = 1
+
+[node name="EventPlaque" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 929.333
+offset_top = 69.333
+offset_right = 1216.0
+offset_bottom = 172.0
+mouse_filter = 2
+texture = ExtResource("8_plaque")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="EventName" type="Label" parent="EventPlaque"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 16.0
+offset_right = 262.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.921569, 0.847059, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.086275, 0.031373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "事件：—"
+vertical_alignment = 1
+
+[node name="EventText" type="Label" parent="EventPlaque"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 42.0
+offset_right = 262.0
+offset_bottom = 96.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.960784, 0.921569, 0.847059, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.086275, 0.031373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = ""
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="SettleBtn" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1103.333
+offset_top = 463.333
+offset_right = 1230.0
+offset_bottom = 590.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("Empty_n")
+theme_override_styles/hover = SubResource("Empty_n")
+theme_override_styles/pressed = SubResource("Empty_n")
+theme_override_styles/disabled = SubResource("Empty_n")
+theme_override_styles/focus = SubResource("Empty_h")
+
+[node name="View" type="TextureRect" parent="SettleBtn"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 126.667
+offset_bottom = 126.667
+mouse_filter = 2
+texture = ExtResource("11_seal")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SealText" type="Label" parent="SettleBtn"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 42.0
+offset_right = 118.667
+offset_bottom = 74.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.988235, 0.894118, 0.807843, 1)
+theme_override_colors/font_shadow_color = Color(0.235294, 0.039216, 0.039216, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 25
+text = "结算"
+horizontal_alignment = 1
+
+[node name="SealSub" type="Label" parent="SettleBtn"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 76.0
+offset_right = 118.667
+offset_bottom = 94.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.988235, 0.894118, 0.807843, 0.85)
+theme_override_font_sizes/font_size = 11
+text = "本回合"
+horizontal_alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 483.333
+offset_top = 626.667
+offset_right = 796.666
+offset_bottom = 714.667
+focus_mode = 0
+mouse_default_cursor_shape = 2
+disabled = true
+flat = true
+theme_override_styles/normal = SubResource("Empty_n")
+theme_override_styles/hover = SubResource("Empty_n")
+theme_override_styles/pressed = SubResource("Empty_n")
+theme_override_styles/disabled = SubResource("Empty_n")
+theme_override_styles/focus = SubResource("Empty_h")
+
+[node name="View" type="TextureRect" parent="ContinueBtn"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 313.333
+offset_bottom = 88.0
+mouse_filter = 2
+texture = ExtResource("14_bar")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ContinueLabel" type="Label" parent="ContinueBtn"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 26.0
+offset_right = 301.333
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.937255, 0.901961, 0.823529, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.086275, 0.031373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "继续剧情 →"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "source": "docs/跨章结转规则-v1.md（策划师 11-01 定稿，Chief 批准 0.4）",
+  "formula": "结转值 = round(clamp(中性值 + (章末值 − 中性值) × factor, min, max))",
+  "factor": 0.4,
+  "why_not_05": "0.5 会让第一章 good（64/61）以 57/56 进第二章，而第二章 good 门槛就是 55/55——开局已过线，后面怎么打都是 good。0.4 后起点 56/54，卡在门口。",
+  "channels": {
+    "balance": { "mode": "pull", "neutral": 50.0, "min": 36.0, "max": 62.0 },
+    "barrier": { "mode": "pull", "neutral": 50.0, "min": 36.0, "max": 62.0 },
+    "stress":  { "mode": "pull", "neutral": 30.0, "min": 15.0, "max": 55.0 }
+  },
+  "unchecked": {
+    "colony": "菌群名单暂不跨章结转（colony_reset 保持原行为），等策划师口径"
+  }
+}

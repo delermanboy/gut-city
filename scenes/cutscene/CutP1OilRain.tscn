@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/cutscene_player.gd" id="1_base"]
+
+[node name="CutP1OilRain" type="CanvasLayer"]
+process_mode = 3
+layer = 64
+script = ExtResource("1_base")
+base_tex = "res://assets/art/bg/micro_oil_rain.png"
+weather_mode = "oil_rain"
+weather_intensity = 0.85
+total_seconds = 4.0
+push_from = 1.0
+push_to = 1.1
+pan_px = 0.0
+lift_px = 0.0
+shake_last = 0.5
+shake_px = 4.0
+fade_to_black = 0.0
+cross_to_tex = "res://assets/art/endings/ch1_end.png"
+cross_duration = 0.55
+subtitle = ""
+next_path = "res://scenes/ChapterPoints.tscn"
+next_chapter_data = "res://data/chapter2.json"
+exit_duration = 0.2

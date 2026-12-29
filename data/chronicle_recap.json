@@ -1,0 +1,302 @@
+{
+  "version": 2,
+  "note": "城志页复述题（D 模块）题库与判分规则。每章 3 题、3 选 1、机器可判分；答错可重答并记 mistake_log.recall_wrong，不扣资源；三道全对才算该章过关，只影响 recap_done 与成就，不影响章节等级与结局判定。 边界（Chief 11-01 拍板写死）：只在教过的章内出题——每题的 taught_chapter 必须 <= 出题章，跨章综合题不出现；qa/tools/recap_quiz.py 会拦。",
+  "scoring": {
+    "options_per_question": 3,
+    "correct_per_question": 1,
+    "chapter_pass_requires": 3,
+    "attempts": "unlimited",
+    "wrong_answer_effect": "记 mistake_log.recall_wrong；不扣分数、不扣资源、不影响结局",
+    "order": "按章内顺序出题，跨章不混排",
+    "affects": [
+      "recap_done",
+      "achievements.recall_ace"
+    ],
+    "does_not_affect": [
+      "chapter_rating",
+      "bridge_balance",
+      "ending_formula"
+    ]
+  },
+  "epitaph": {
+    "ch1": [
+      "纤维喂菌，菌产酸，酸喂墙",
+      "油不投毒，它挤的是位子",
+      "名单跟着粮走，几天就能改"
+    ],
+    "ch2": [
+      "三桥同源，料出一口锅",
+      "免疫是双向阀，不是越大越好",
+      "肠漏不是诊断，别拿它套万病"
+    ],
+    "ch3": [
+      "风暴过后，没有恢复如初",
+      "外援定植因人而异，先问医生",
+      "症状不退，先就医再谈别的"
+    ]
+  },
+  "seal_copy": {
+    "with_extinct": "朱砂记 · 已断代：{names}",
+    "no_extinct": "朱砂记 · 本章无人断代"
+  },
+  "recap": {
+    "ch1": [
+      {
+        "id": "r1",
+        "stem": "这座城的地基是什么",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "text": "菌群发酵纤维，产短链脂肪酸喂上皮",
+            "ok": true,
+            "explain": "整条链的起点与终点都对上了（S5）"
+          },
+          {
+            "id": "b",
+            "text": "油和糖浆热量高，喂它们更省事",
+            "ok": false,
+            "explain": "油糖挤掉纤维的位子、不产酸——短期省心，长期墙薄（S1/S7）"
+          },
+          {
+            "id": "c",
+            "text": "墙够厚就行，吃什么无所谓",
+            "ok": false,
+            "explain": "墙的厚度正是上皮吃酸长出来的，因果颠倒（S5）"
+          }
+        ],
+        "science": "S5",
+        "taught_at": "m1 连线 / c1_0110",
+        "taught_chapter": 1
+      },
+      {
+        "id": "r2",
+        "stem": "油雨到底坏在哪",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "text": "油有毒，直接毒死了细菌",
+            "ok": false,
+            "explain": "没有毒性机制，坏在断了底物（S1，m2 教过）"
+          },
+          {
+            "id": "b",
+            "text": "墙太老了，自然要坏",
+            "ok": false,
+            "explain": "墙薄是上皮挨饿的结果，不是衰老（S5）"
+          },
+          {
+            "id": "c",
+            "text": "它挤掉纤维的位子，断了产酸的源头",
+            "ok": true,
+            "explain": "油雨是生态位竞争，不是投毒（S1）"
+          }
+        ],
+        "science": "S1",
+        "taught_at": "m2 连线 / h_oilrain",
+        "taught_chapter": 1
+      },
+      {
+        "id": "r3",
+        "stem": "名单几天换一遍说明什么",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "text": "菌种天注定，名单不会变",
+            "ok": false,
+            "explain": "短期饮食干预就能改写群落结构（S7）"
+          },
+          {
+            "id": "b",
+            "text": "吃什么决定谁在岗，饮食几天就能改写名单",
+            "ok": true,
+            "explain": "人体干预实验里几天内就可测得改变（S7）"
+          },
+          {
+            "id": "c",
+            "text": "名单上都是好菌，越多越好",
+            "ok": false,
+            "explain": "没有绝对好菌，多样性才是抗风险的（S1）"
+          }
+        ],
+        "science": "S7",
+        "taught_at": "m3 连线 / 夜市（主线必经）",
+        "taught_chapter": 1
+      }
+    ],
+    "ch2": [
+      {
+        "id": "r4",
+        "stem": "三座桥为什么难同时修",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "text": "桥太多，人手不够",
+            "ok": false,
+            "explain": "就算加人，料还是同一锅——瓶颈在底物（S11）"
+          },
+          {
+            "id": "b",
+            "text": "三桥同源：料出一口锅，修桥的是同一批人",
+            "ok": true,
+            "explain": "同一代谢底池的分配冲突，不是数量问题（S11）"
+          },
+          {
+            "id": "c",
+            "text": "巡逻队偷懒了",
+            "ok": false,
+            "explain": "把系统约束当态度问题（c2_0316 干扰项同款）"
+          }
+        ],
+        "science": "S11",
+        "taught_at": "c2_0316 复述检查",
+        "taught_chapter": 2
+      },
+      {
+        "id": "r5",
+        "stem": "免疫拉到最高会怎样",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "text": "越高越健康，越高越抗病",
+            "ok": false,
+            "explain": "过强等于自身损伤风险（S12，动物实验）"
+          },
+          {
+            "id": "b",
+            "text": "免疫和屏障各管各的",
+            "ok": false,
+            "explain": "三桥同源，免疫越界会抽走修墙的料（S11/S12）"
+          },
+          {
+            "id": "c",
+            "text": "过强会攻击自身，免疫要落在区间里",
+            "ok": true,
+            "explain": "免疫双向，40–70 区间是本章机制；动物实验口径（S12）"
+          }
+        ],
+        "science": "S12",
+        "taught_at": "c2 免疫配平 / q3",
+        "taught_chapter": 2
+      },
+      {
+        "id": "r6",
+        "stem": "肠漏能当诊断吗",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "text": "不能，人体诊断意义仍无定论，别当万病答案",
+            "ok": true,
+            "explain": "屏障通透性变化真实存在，但临床定义未定（S10）"
+          },
+          {
+            "id": "b",
+            "text": "能，肠漏是万病之源",
+            "ok": false,
+            "explain": "过度解读，超出证据边界（S10）"
+          },
+          {
+            "id": "c",
+            "text": "肠漏纯属编造的概念",
+            "ok": false,
+            "explain": "另一个极端：现象真实，定义未定，不等于编造（S10）"
+          }
+        ],
+        "science": "S10",
+        "taught_at": "c2 三桥演出 / q5",
+        "taught_chapter": 2
+      }
+    ],
+    "ch3": [
+      {
+        "id": "r7",
+        "stem": "风暴过后城能复原吗",
+        "answer": "c",
+        "options": [
+          {
+            "id": "a",
+            "text": "吃套益生菌就复原了",
+            "ok": false,
+            "explain": "抗生素后用益生菌可能反而延迟黏膜重建（S18）"
+          },
+          {
+            "id": "b",
+            "text": "什么都不做，时间自然治愈",
+            "ok": false,
+            "explain": "反复扰动会累积影响，恢复是主动的（S16/S23）"
+          },
+          {
+            "id": "c",
+            "text": "往往不完全、因人而异，没有恢复如初",
+            "ok": true,
+            "explain": "反复扰动后恢复常常不完全且个体化（S16/S23）"
+          }
+        ],
+        "science": "S16",
+        "taught_at": "洪水段 / 0502r 点名采样",
+        "taught_chapter": 3
+      },
+      {
+        "id": "r8",
+        "stem": "外援益生菌谁都能用吗",
+        "answer": "b",
+        "options": [
+          {
+            "id": "a",
+            "text": "广告最响的最有效",
+            "ok": false,
+            "explain": "营销不是证据（S22 系统综述按适应症给结论）"
+          },
+          {
+            "id": "b",
+            "text": "定植高度个体化，先问医生再看适应症",
+            "ok": true,
+            "explain": "定植因人而异，证据按适应症看（S17/S22）"
+          },
+          {
+            "id": "c",
+            "text": "外来菌一定挤走本地菌",
+            "ok": false,
+            "explain": "定植成败因人而异，并非必然（S17）"
+          }
+        ],
+        "science": "S17",
+        "taught_at": "0506r 城志登记 / q9",
+        "taught_chapter": 3
+      },
+      {
+        "id": "r9",
+        "stem": "症状一直不好怎么办",
+        "answer": "a",
+        "options": [
+          {
+            "id": "a",
+            "text": "及时就医复查，遵医嘱，该查就查",
+            "ok": true,
+            "explain": "就医是唯一正确出口，游戏机制不能替代诊疗（就医红线）"
+          },
+          {
+            "id": "b",
+            "text": "再买一疗程抗生素清场重开",
+            "ok": false,
+            "explain": "自行用药延误就医且重建更难（q9 干扰项同款）"
+          },
+          {
+            "id": "c",
+            "text": "多喝热水忍一忍就过去了",
+            "ok": false,
+            "explain": "持续症状是身体信号，不能忍（就医红线）"
+          }
+        ],
+        "science": "就医红线（无来源卡）",
+        "taught_at": "q9 证据题",
+        "taught_chapter": 3
+      }
+    ]
+  }
+}

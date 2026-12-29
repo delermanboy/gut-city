@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "note": "菌群构筑页「日志刻墙」文案（给美术师替换占位、给工程按事件取值）。口吻：菌城工匠刻在墙上的短句，第二人称不出现，不说教，每句 ≤22 字；数字与对象全部由占位符代入。事件名与 qa/colony_model.gd 的 combo_log 一一对应。",
+  "voice_note": "参考三条：一、刻的是账不是感想；二、数字在前、结论在后；三、连锁与断链只用「接上／断了」，不用「触发／激活」。",
+  "slots": {
+    "card": "{card}",
+    "evicted": "{evicted}",
+    "chain": "{chain}",
+    "barrier": "{barrier}",
+    "score": "{score}",
+    "round": "{round}",
+    "count": "{count}"
+  },
+  "events": {
+    "duplicate": "「{card}」已在城里，一张一回",
+    "slot_full": "位子满了：「{card}」进不来",
+    "evict": "挤占：{evicted} 出，{card} 进（链断）",
+    "blocked": "{card} 空手：底物没备够",
+    "combo": "接上 · {chain}：{prev} → {card}",
+    "stable": "稳了 · {chain}：屏障 +{barrier}，分 +{score}",
+    "sample": "花 1 点采样：手牌全摊开",
+    "round_start": "第 {round} 回 · 手牌 {count} 张",
+    "settle": "结算：屏障 +{barrier}，分 +{score}"
+  },
+  "effect_names": {
+    "acetate": "乙酸",
+    "butyrate": "丁酸",
+    "barrier": "屏障",
+    "mucus": "黏液",
+    "generic": "通用底物",
+    "share_daai": "大埃份额",
+    "chain_bonus": "连锁加成",
+    "score": "分数"
+  },
+  "effect_line": "上工：{effect} +{value}",
+  "effect_line_negative": "代价：{effect} −{value}",
+  "effect_line_ratio": "上工：{effect} +{value}%",
+  "species_duty": {
+    "dingding": "修墙",
+    "shuangqi": "产酸",
+    "ani": "清障",
+    "daai": "抢滩"
+  },
+  "empty_logs": {
+    "before_start": "墙还是空的，等你落下第一刀",
+    "no_chain": "还没接上过一条链——先产底物，再上工人"
+  },
+  "tutorial_prefix": "引导 · ",
+  "hint_default": "本回合已打 {played} / {budget} 张；上家产物能接上，就会接成一条链",
+  "settle_button": "落刀 · 结算这一回合",
+  "reveal_button": "采样 · 翻明全部手牌（−1 出牌数）",
+  "evict_prompt": "位子满了：「{card}」要进来，挤掉哪张？",
+  "evict_button": "挤掉：{card}"
+}

@@ -1,0 +1,1102 @@
+{
+ "chapter": 3,
+ "title": "第三章 · 洪水",
+ "version": "3.0",
+ "start": "c3_0101",
+ "characters": {
+  "dingding": {
+   "name": "丁丁",
+   "color": "green"
+  },
+  "shuangqi": {
+   "name": "双歧",
+   "color": "teal"
+  },
+  "ani": {
+   "name": "阿拟",
+   "color": "skyblue"
+  },
+  "daai": {
+   "name": "大埃",
+   "color": "gold"
+  },
+  "patrol": {
+   "name": "巡逻队",
+   "color": "cyan"
+  },
+  "narrator": {
+   "name": "旁白",
+   "color": "gray"
+  }
+ },
+ "scenes": {
+  "micro_city": "菌城 全景",
+  "micro_bridge": "菌城 三桥",
+  "micro_wall": "城墙 城墙根",
+  "micro_ferment": "发酵区"
+ },
+ "nodes": {
+  "c3_0101": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "不是雨，是河。浑水漫过粮道，好坏菌一起被冲——城防掉了一半。",
+   "science_card": "S16",
+   "next": "c3_0102",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0102": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "锅在晃！淡水一冲，发酵汤全稀了。产酸今晚得挂零。",
+   "science_card": "S16",
+   "next": "c3_0103",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0103": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_ferment",
+   "text": "粮船翻了两条。泡水的底物不能要——先抢救干的。",
+   "science_card": "S16",
+   "next": "c3_0104",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0104": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "先清灾情。点开看：黏液、粮仓、信号塔，哪儿不对点哪儿。",
+   "hotspots": [
+    {
+     "id": "hs_waterline",
+     "rect": [
+      200,
+      420,
+      300,
+      160
+     ],
+     "label": "查水位线",
+     "required": true
+    },
+    {
+     "id": "hs_muddy",
+     "rect": [
+      700,
+      420,
+      300,
+      160
+     ],
+     "label": "查浑水里的可疑分子",
+     "required": true
+    }
+   ],
+   "next": "c3_0105",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": true
+  },
+  "c3_0105": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "这叫「抗生素样冲击」：像猛药下肚，好坏菌一起卷，多样性和屏障同时掉。",
+   "science_card": "S16",
+   "next": "c3_0106",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": false
+  },
+  "c3_0106": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "scene": "micro_bridge",
+   "text": "免疫全员上线！浑水里全是可疑分子，误报和真敌一起冒头。",
+   "science_card": "S19",
+   "next": "c3_0107",
+   "scene_kind": "micro"
+  },
+  "c3_0107": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "人手只够先顾一头。说吧，先保哪边？",
+   "choices": [
+    {
+     "text": "先保发酵锅：酸断了，什么都修不动。",
+     "next": "c3_0110",
+     "effects": {
+      "stats": {
+       "recovery": 2
+      }
+     }
+    },
+    {
+     "text": "先堵城门：别让浑水再灌进来。",
+     "next": "c3_0110",
+     "effects": {
+      "stats": {
+       "health": 2
+      }
+     }
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0110": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "塔顶闪了三下，灭了。信号分子乱作一团，全城的钟都停了。",
+   "next": "c3_0111",
+   "scene_kind": "micro"
+  },
+  "c3_0111": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "塔一黑，我的发酵排班全乱——上头的昼夜信号就是我们的钟。",
+   "next": "c3_0112",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0112": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "text": "塔黑了就手动对表：代谢也有钟，按水位记时刻。菌群不怕黑，怕乱。",
+   "next": "c3_0113",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0113": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_ferment",
+   "text": "排班我来定。两套方案，选一个。",
+   "choices": [
+    {
+     "text": "照旧三班倒：累，但产酸稳。",
+     "next": "c3_0114"
+    },
+    {
+     "text": "改四班短班：先缓一缓再全速。",
+     "next": "c3_0114"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0114": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_ferment",
+   "text": "定了就干。先把干的粮抢出来——泡水的底物，救不回来。",
+   "science_card": "S16",
+   "hotspots": [
+    {
+     "id": "hs_wet",
+     "rect": [
+      820,
+      280,
+      260,
+      200
+     ],
+     "label": "查泡水的底物",
+     "required": true
+    }
+   ],
+   "next": "c3_0201",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0201": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "搬到高地，水浅。严苛厌氧菌怕氧——暴露在空气里就失活，得密封运。",
+   "science_card": "S19",
+   "next": "c3_0202",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0202": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_city",
+   "text": "氧？我不怕。有氧无氧都能活。洪水一退，空出来的位子我先踩点。",
+   "science_card": "S19",
+   "next": "c3_0203",
+   "scene_kind": "micro"
+  },
+  "c3_0203": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "让他站岗可以，别让他占地。多样性一掉，下一场灾没人接得住。",
+   "science_card": "S19",
+   "next": "c3_0204",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0204": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_ferment",
+   "text": "搬家队点名——谁怕氧、谁不怕，连清楚。",
+   "link_match": {
+    "prompt": "把每种居民和它的搬迁方式连起来",
+    "pairs": [
+     {
+      "left": "双歧（严苛厌氧）",
+      "right": "碰氧就失活，密封罐里搬"
+     },
+     {
+      "left": "大埃（兼性厌氧）",
+      "right": "有氧无氧都能活，灾后先扩张"
+     },
+     {
+      "left": "上皮细胞",
+      "right": "泡水断粮，等丁酸复工"
+     }
+    ],
+    "hint": "连错会提示正确对象，不扣分"
+   },
+   "next": "c3_0205",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0205": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_ferment",
+   "text": "粮垛还剩这些。点开看看——泡水的都馊了。",
+   "hotspots": [
+    {
+     "id": "hs_grain",
+     "rect": [
+      820,
+      280,
+      260,
+      200
+     ],
+     "label": "查粮垛：干粮还有多少",
+     "required": true
+    }
+   ],
+   "next": "c3_0206",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0206": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "text": "布防完毕。还有件事——大埃在门口等着谈条件。",
+   "next": "c3_0205r",
+   "scene_kind": "micro"
+  },
+  "c3_0210": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_city",
+   "text": "高地哨位归我，条件：灾后头三天的粮我挑先——先到先定植。",
+   "science_card": "S19",
+   "next": "c3_0211",
+   "scene_kind": "micro"
+  },
+  "c3_0211": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_city",
+   "text": "让他挑先，多样性的口子就撕开了。价，可以还。",
+   "science_card": "S19",
+   "next": "c3_0212",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0212": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "那就谈。两版契约，你选。",
+   "science_card": "S19",
+   "choices": [
+    {
+     "text": "签：粮权先给他三天，写死期限。",
+     "next": "c3_0213"
+    },
+    {
+     "text": "不签：粮权归公，哨位按劳付酬。",
+     "next": "c3_0213"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0213": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_city",
+   "text": "行，按你写的来。菌群定植讲先来后到，洪水期特别法，灾一停照旧。",
+   "science_card": "S19",
+   "next": "c3_0214",
+   "scene_kind": "micro"
+  },
+  "c3_0214": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "机会主义不是脏话。菌种池里留他一票，等于留个「什么都吃」的保险。",
+   "science_card": "S16",
+   "next": "c3_0215",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0215": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "契约立了，锅也到位了。多样性就是恢复力——赌的是菌种留得够多。",
+   "science_card": "S19",
+   "next": "c3_0216",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0300": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "action": "gameplay",
+   "gameplay_id": "flood_recovery",
+   "return_node": "c3_0401",
+   "text": "【洪水恢复】12 回合，每回合 4 个调度点：排涝／修墙／寻粮／稳信号。漏点出现时，把黏液补丁拖上去。",
+   "next": "c3_0401",
+   "scene_kind": "micro"
+  },
+  "c3_0401": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "水线退了一半。城里处处是漏，粮道还没通。",
+   "science_card": "S19",
+   "next": "c3_0402",
+   "scene_kind": "micro"
+  },
+  "c3_0402": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_wall",
+   "text": "各位！洪水加抗生素，双灾齐至——重建套餐开卖：外源益生菌，喝一坛多一城！",
+   "science_card": "S23",
+   "hotspots": [
+    {
+     "id": "hs_ad",
+     "rect": [
+      760,
+      120,
+      300,
+      180
+     ],
+     "label": "看重建套餐的广告",
+     "required": true
+    }
+   ],
+   "next": "c3_0403",
+   "scene_kind": "micro"
+  },
+  "c3_0403": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_wall",
+   "text": "人体试验摆在那：抗生素后补益生菌，自身菌群重建反而更慢。想清楚。",
+   "science_card": "S18",
+   "next": "c3_0404",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0404": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "抗生素能清场，重建靠自留菌种。省三天的力，换三个月的房客——两笔账都认。",
+   "science_card": "S18",
+   "next": "c3_0405",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0405": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "text": "考考你——灾后重建的顺序：菌群怎么长回来，连出来。",
+   "link_match": {
+    "prompt": "按因果顺序连线：洪水冲刷之后，城怎么长回来",
+    "pairs": [
+     {
+      "left": "洪水冲刷",
+      "right": "菌群重创、多样性骤降"
+     },
+     {
+      "left": "留存菌种",
+      "right": "先占位，产能慢慢回来"
+     },
+     {
+      "left": "外源益生菌",
+      "right": "临时补位，可能挤占自建位子"
+     }
+    ],
+    "hint": "连错会提示正确对象，不扣分"
+   },
+   "next": "c3_0407",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0406": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "广告什么都敢叫「益生」。益生菌的证据挑适应症——健康人身上，收益没那么神。",
+   "science_card": "S22",
+   "hotspots": [
+    {
+     "id": "hs_claim",
+     "rect": [
+      760,
+      120,
+      300,
+      180
+     ],
+     "label": "查广告词里的「证据」",
+     "required": true
+    }
+   ],
+   "next": "c3_0410",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0407": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "复盘四个漏点——黏液补丁为什么贴那儿？点开东墙看。",
+   "hotspots": [
+    {
+     "id": "hs_patch",
+     "rect": [
+      640,
+      360,
+      240,
+      170
+     ],
+     "label": "查东墙的补丁",
+     "required": true
+    }
+   ],
+   "next": "c3_0408",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0408": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_wall",
+   "text": "黏液补丁堵外墙，紧密连接贴片堵里层——两层一起，才算修墙。",
+   "next": "c3_0409",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0409": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_wall",
+   "text": "材料错会白堵：黏液贴错缝，水一冲就跑。证据也一样，要贴对地方。",
+   "science_card": "S22",
+   "next": "c3_0411",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0411": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "scene": "micro_bridge",
+   "text": "哨位全恢复，误报降回灾前。免疫求稳，修复求实——黏液还得再养两天。",
+   "next": "c3_0406",
+   "scene_kind": "micro"
+  },
+  "c3_0410": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "调度结束。剩下的，交给时间。",
+   "next": "c3_0499",
+   "scene_kind": "micro"
+  },
+  "c3_0499": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "action": "chapter_gate",
+   "text": "（十二回合终了）账本合上，去看天。",
+   "next": "c3_0500",
+   "scene_kind": "micro"
+  },
+  "c3_0500": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "水退了。多样性的账，现在算。",
+   "next": "c3_0501",
+   "scene_kind": "micro"
+  },
+  "c3_0501": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "（天象）水线一寸寸退。城还站着。",
+   "next": "c3_0502",
+   "scene_kind": "micro"
+  },
+  "c3_0502": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "退水了。看看这座城现在长什么样。",
+   "hotspots": [
+    {
+     "id": "hs_aftermath",
+     "rect": [
+      240,
+      80,
+      800,
+      220
+     ],
+     "label": "看退水后的菌城",
+     "required": true
+    }
+   ],
+   "next": "c3_0502r",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r02",
+   "speech_run_start": true
+  },
+  "c3_0503": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "黏液在回填，锅重新冒泡。留住的菌种，正在把城长回来。",
+   "science_card": "S19",
+   "hotspots": [
+    {
+     "id": "hs_refill",
+     "rect": [
+      300,
+      300,
+      260,
+      180
+     ],
+     "label": "看回填的黏液层",
+     "required": true
+    }
+   ],
+   "next": "c3_0504",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0504": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_ferment",
+   "text": "粮道重开。新底物进来，拆解台全速——这一锅算我们的，不是外援的。",
+   "science_card": "S16",
+   "next": "c3_0504r",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0505": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "scene": "micro_bridge",
+   "text": "复查日。抗生素样冲击过后更要复查——去见真正的修城师。我们只管城内。",
+   "science_card": "S22",
+   "next": "c3_0506",
+   "scene_kind": "micro"
+  },
+  "c3_0506": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "text": "两句话带走：抗生素能清场，重建靠自留菌种；症状持续要就医。",
+   "next": "c3_0506r",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r03",
+   "speech_run_start": true
+  },
+  "c3_0510": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "scene": "micro_bridge",
+   "action": "final_end",
+   "gameplay_id": "flood_recovery",
+   "branches": {
+    "ch3_selfheal": "c3_0520",
+    "ch3_scars": "c3_0530",
+    "ch3_crutch": "c3_0540"
+   },
+   "text": "【结算】读 diversity / recovery / used_probiotic，落一种结局。",
+   "next": "",
+   "scene_kind": "micro"
+  },
+  "c3_0520": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "没靠外援，城自己长回来了。多样性就是我们的本钱。",
+   "science_card": "S19",
+   "next": "c3_0521",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0521": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "（结局）生态自愈：留住的菌种，一个都没白留。",
+   "action": "ending",
+   "ending_id": "ch3_selfheal",
+   "next": "",
+   "scene_kind": "micro"
+  },
+  "c3_0530": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "墙上有补丁，锅里还有杂音。但城活着，稳态是养出来的。",
+   "science_card": "S19",
+   "next": "c3_0531",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0531": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "（结局）带伤稳态：伤疤留着，日子照过。",
+   "action": "ending",
+   "ending_id": "ch3_scars",
+   "next": "",
+   "scene_kind": "micro"
+  },
+  "c3_0540": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_city",
+   "text": "外援的菌还在。急是救了，可我们自己长的，被挤在后头。",
+   "science_card": "S18",
+   "next": "c3_0541",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0541": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "（结局）外源依赖：能救急的，未必能替你重建。",
+   "action": "ending",
+   "ending_id": "ch3_crutch",
+   "next": "",
+   "scene_kind": "micro"
+  },
+  "c3_0205r": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "高地只有一台排水泵。今晚泵给城墙段，黏液层就少泡一夜水；泵给发酵厂段，明早头班锅就赶得上。泵，给谁？",
+   "choices": [
+    {
+     "text": "泵给城墙段——墙不能再泡了。",
+     "next": "c3_0205ra"
+    },
+    {
+     "text": "泵给发酵厂段——城得先吃上饭。",
+     "next": "c3_0205rb"
+    }
+   ],
+   "pose": "command",
+   "scene_kind": "micro"
+  },
+  "c3_0205ra": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_city",
+   "text": "墙保住了，锅晚开半班——明早头炉酸赶不上，上皮那顿早点心悬了。这一夜，墙喝饱，锅挨饿。泵的事，从来两头烧。",
+   "science_card": "S20",
+   "next": "c3_0210",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0205rb": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_city",
+   "text": "锅赶上了，墙多泡一夜——黏液补丁明早加两成，补墙的料又从锅里出。这一夜，锅吃饱，墙喝风。泵只一台，两头不能全要。",
+   "science_card": "S5",
+   "next": "c3_0210",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0216": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "水还在涨，人手只够先保一处。东墙漏点、发酵厂地基、排水主干道——三个都在响。今晚先抢哪一处？定了就干，没有全都要。",
+   "choices": [
+    {
+     "text": "先堵东墙漏点——城墙不保，什么都白搭。",
+     "next": "c3_0216a"
+    },
+    {
+     "text": "先保发酵厂地基——断粮的城撑不过三天。",
+     "next": "c3_0216b"
+    },
+    {
+     "text": "先通排水主干道——水退得快，两头都省。",
+     "next": "c3_0216c"
+    }
+   ],
+   "pose": "command",
+   "scene_kind": "micro"
+  },
+  "c3_0216a": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_city",
+   "text": "东墙堵上了，代价记在明早：发酵厂地基泡到下半夜，头班锅的酸少两成。墙保住了——可修墙的料恰恰是锅里出的。",
+   "science_card": "S5",
+   "next": "c3_0300",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0216b": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_city",
+   "text": "锅保住了，东墙多漏半夜——黏液层又薄一层，补丁用量往上跳。饿不死了，可墙上的口子得用更多料去填。",
+   "science_card": "S20",
+   "next": "c3_0300",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0216c": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_city",
+   "text": "水退得快了，可两头都只修了一半——漏点还渗着，地基还泡着。缓手棋不是错棋，但它把两笔账都往后推，利息是时间。",
+   "science_card": "S19",
+   "next": "c3_0300",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0502r": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "账要算清。多样性这东西，不看一眼永远是笔糊涂账——点名要花半天工夫；不点，直接开修，赌名单没掉太多。查，还是不查？",
+   "choices": [
+    {
+     "text": "花半天点名：谁还在、谁灭灯。",
+     "next": "c3_0502ra"
+    },
+    {
+     "text": "不查了，粮道要紧，边修边看。",
+     "next": "c3_0502rb"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r02",
+   "speech_run_start": false
+  },
+  "c3_0502ra": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_city",
+   "text": "点名完毕，一家家应到——还在的、灭了灯的，白纸黑字记进城志。账清楚了，修的顺序就清楚了：哪门断了补哪门。",
+   "science_card": "S19",
+   "next": "c3_0503",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0502rb": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "修着修着才发现哪门断了——料调了三回方向，白走的路比查账多花一倍。看不见的账不是没有，是还没算。下次先点名，再动工。",
+   "science_card": "S19",
+   "next": "c3_0503",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0504r": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_ferment",
+   "text": "城志今晚翻新，洪水这页怎么记？老规矩摆在这儿：记种类，还是记感觉——第一章夜市那晚你选过一次，这次的账比那次重。",
+   "choices": [
+    {
+     "text": "记种类：几家上工、几家灭灯，白纸黑字。",
+     "next": "c3_0504ra"
+    },
+    {
+     "text": "记感觉：城活着，这就够了。",
+     "next": "c3_0504rb"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0504ra": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "记种类。几家上工、几家灭灯，一笔一笔落账——下次洪水来，翻开账本就知道谁靠得住。名字记不住的，恢复力也留不住。",
+   "science_card": "S7",
+   "next": "c3_0505",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0504rb": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "「城活着」不是账，是心情。油巷那晚就说过：热闹不等于多样。心情自己留着，账本上给我记种类——灭灯的那几家，得有名字。",
+   "science_card": "S1",
+   "next": "c3_0505",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c3_0506r": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "action": "evidence",
+   "evidence_id": "q9",
+   "text": "复查日的最后一题。这道题没有重来的洪水给你练手——答对了，把答案带回城里，也带出城去，带回家去。",
+   "fallback_choices": [
+    {
+     "text": "去见真正的修城师——医生复查，按医嘱处理。",
+     "next": "c3_0510"
+    },
+    {
+     "text": "群里说某牌益生菌「包修墙」，吃就完了。",
+     "next": "c3_0506h"
+    },
+    {
+     "text": "自己再买一疗程抗生素，把菌全清了重开。",
+     "next": "c3_0506h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r03",
+   "speech_run_start": false
+  },
+  "c3_0506h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_bridge",
+   "text": "错的那张不能带出城：经验之谈不是证据，自行用药更是把火往水里按。记住正确答案——症状持续，去见医生。再答一次。",
+   "science_card": "S23",
+   "next": "c3_0506r",
+   "pose": "talk",
+   "scene_kind": "micro"
+  }
+ },
+ "science_cards": {
+  "S16": {
+   "title": "洪水与抗生素：都是无差别冲刷",
+   "text": "广谱抗生素不分好坏菌地清除菌群，洪水天象照此设计：多样性和屏障一起掉，恢复靠留存的菌种，而不是靠一味的「消毒」。",
+   "evidence": "D",
+   "sources": [
+    "S16"
+   ],
+   "type": "小样本纵向观察（n=3，重复抗生素扰动）",
+   "boundary": "n=3 小样本纵向观察；不能推出人人如此，也不能说不可逆。",
+   "oneline": "抗生素洗过之后，恢复常常不完整。"
+  },
+  "S17": {
+   "title": "益生菌与重建（一）：人体试验说慢",
+   "text": "抗生素治疗后补充益生菌的人体试验显示：自身菌群在黏膜上的重建被延缓，自体粪便移植反而恢复更快。这是人体证据，不是推测。",
+   "evidence": "B",
+   "sources": [
+    "S17"
+   ],
+   "type": "随机对照人体干预试验（pubtype: Clinical Trial）",
+   "boundary": "定植个体化 ≠ 益生菌无用；结论按菌株与人群分层，不可一概而论。",
+   "oneline": "别人的菌，不一定住得进你的城。"
+  },
+  "S18": {
+   "title": "益生菌与重建（二）：能救急、不代建",
+   "text": "同一批试验的另一面：益生菌组恢复更慢、外源菌株停留更久。「能救急、不代建」这句设计原则由此而来，也写在第三章结局里。",
+   "evidence": "B",
+   "sources": [
+    "S18"
+   ],
+   "type": "随机对照人体干预试验（pubtype: Clinical Trial）",
+   "boundary": "特定方案下的观察，不等于所有益生菌都拖慢重建；不能据此否定临床使用。",
+   "oneline": "抗生素后乱补菌，可能反而拖慢重建。"
+  },
+  "S19": {
+   "title": "多样性就是恢复力",
+   "text": "菌群多样性越高，受扰动后恢复通常越稳。注意：人群证据以相关性为主，不是万能保险——它的价值在于「别把鸡蛋放进一个篮子」。",
+   "evidence": "B",
+   "sources": [
+    "S19"
+   ],
+   "type": "大规模纵向队列（iHMP 多组学，pubtype: Journal Article）",
+   "boundary": "人群纵向队列；多样性高与恢复更稳多为相关性，因果仍待验证。",
+   "oneline": "多样性是恢复的本钱。"
+  },
+  "S22": {
+   "title": "益生菌的证据边界",
+   "text": "系统综述显示：益生菌/粪菌移植在特定适应症上有证据；在健康人身上的普遍收益证据有限。补剂不是饭，广告话术不等于证据。",
+   "evidence": "A",
+   "sources": [
+    "S22"
+   ],
+   "type": "系统综述与网络 Meta 分析（pubtype: Systematic Review / Network Meta-Analysis）",
+   "boundary": "结论按适应症分层；IBS 的结果不能外推到所有肠道问题；系统综述也受纳入研究质量限制。",
+   "oneline": "益生菌有用，但要看适应症，不是万灵药。"
+  },
+  "S23": {
+   "title": "抗生素后要不要吃益生菌",
+   "text": "权威综述的口径是「视情况而定」：菌株、情境、目的都影响结论，「普遍有益」不成立。用不用，请与医生商量，而不是听广告。",
+   "evidence": "D",
+   "sources": [
+    "S23"
+   ],
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "叙述性综述而非系统评价；方向性判断为主，不能当定量结论引用。",
+   "oneline": "抗生素后怎么补菌，学界还在吵。"
+  },
+  "S5": {
+   "title": "发酵流水线：纤维 → 酸 → 上皮",
+   "text": "可发酵的膳食纤维被菌群发酵成短链脂肪酸（乙酸、丙酸、丁酸）。丁酸是结肠上皮细胞的主要能源之一；乙酸与丙酸更多参与全身代谢。菌群还与黏液分泌、屏障维持相关——其中部分机制证据来自动物与体外实验。",
+   "type": "叙述性综述（pubtype: Review）",
+   "evidence": "D",
+   "boundary": "不能推出多吃纤维就能治好屏障疾病；机制综述不等于疗效证据。",
+   "oneline": "纤维喂菌、菌产酸、酸喂墙。",
+   "sources": [
+    "S5",
+    "S6"
+   ]
+  },
+  "S7": {
+   "title": "名单几天就换一遍",
+   "text": "改变饮食结构后，菌群组成与功能在几天内就会变化，恢复原饮食后部分逆转。环境因素对菌群的影响大于宿主遗传。",
+   "type": "随机对照人体干预试验（pubtype: Clinical Trial）",
+   "evidence": "B",
+   "boundary": "几天内的组成变化 ≠ 健康改善；恢复原饮食后部分会逆转。",
+   "oneline": "吃什么，名单就是什么——几天就换。",
+   "sources": [
+    "S7",
+    "S9"
+   ]
+  },
+  "S1": {
+   "title": "没有「标准菌群」，也没有天生坏菌",
+   "text": "健康人群之间的肠道菌群差异很大，不存在一份通用的「健康菌群名单」。同一种菌在不同环境里做的事也不同：机会主义者平时无害，生态一乱才失控。",
+   "type": "人体队列（多中心基线，n=242）",
+   "evidence": "B",
+   "boundary": "人群差异大 ≠ 个体怎么都行；健康基线也不等于任何偏离都有害。",
+   "oneline": "名单没有标准答案，只有适不适合。",
+   "sources": [
+    "S1",
+    "S4"
+   ]
+  },
+  "S20": {
+   "title": "黏液不是死墙，是活防线",
+   "text": "结肠黏液分内外两层：内层致密，能借助 ZG16 等分子把细菌隔开一段距离；杯状细胞还在持续补充黏蛋白。黏液是活的防线，不是一堵死砖墙。",
+   "type": "动物实验（小鼠+体外，pubtype: Journal Article）",
+   "evidence": "C",
+   "animal_note": true,
+   "boundary": "小鼠与体外证据；不能推出人靠某种食物就能加固黏液层。",
+   "oneline": "黏液是活的防线，把细菌挡在门外。（动物实验）",
+   "sources": [
+    "S20",
+    "S21"
+   ]
+  }
+ },
+ "gameplay": {
+  "flood_recovery": {
+   "type": "flood_recovery",
+   "builder": "data/flood_builder.json",
+   "intro": "12 回合：排涝、修墙、寻粮、稳信号；漏点出现时拖补丁；第 6 回合会有人向你推销外援。",
+   "return_text": "水退了，城还在。"
+  },
+  "evidence": {
+   "q9": {
+    "conclusion": "抗生素样冲击后症状持续不退，下一步该做什么？",
+    "cards": [
+     {
+      "id": "q9_a",
+      "text": "去见真正的修城师——医生复查，按医嘱处理，该查就查。",
+      "kind": "support",
+      "is_correct": true,
+      "explain": "就医是唯一正确出口：症状持续不是游戏机制，是身体信号。游戏内的一切手段都替代不了医生（就医红线）。"
+     },
+     {
+      "id": "q9_b",
+      "text": "群里说某牌益生菌「包修墙」，吃就完了。",
+      "kind": "association",
+      "is_correct": false,
+      "explain": "经验之谈不是证据：益生菌的收益与代价因人而异（S22 系统综述），且不能替代复查。"
+     },
+     {
+      "id": "q9_c",
+      "text": "自己再买一疗程抗生素，把菌全清了重开一局。",
+      "kind": "counter",
+      "is_correct": false,
+      "explain": "自行用药是红线的反面：清场更狠、重建更难（S16），还延误就医。"
+     }
+    ],
+    "hint": "先问：这条建议背后，有干预证据，还是只有「有人说」？以及——它替代医生吗？"
+   }
+  }
+ },
+ "references": {
+  "S16": "Dethlefsen L, Relman DA. Incomplete recovery and individualized responses of the human distal gut microbiota to repeated antibiotic perturbation. Proc Natl Acad Sci U S A. 2011;108(Suppl 1):4554-61. PMID 20847294",
+  "S17": "Zmora N, et al. Personalized Gut Mucosal Colonization Resistance to Empiric Probiotics Is Associated with Unique Host and Microbiome Features. Cell. 2018;174(6):1388-1405.e21. PMID 30193112",
+  "S18": "Suez J, et al. Post-Antibiotic Gut Mucosal Microbiome Reconstitution Is Impaired by Probiotics and Improved by Autologous FMT. Cell. 2018;174(6):1406-1423.e16. PMID 30193113",
+  "S19": "Integrative HMP (iHMP) Research Network Consortium. The Integrative Human Microbiome Project. Nature. 2019;569(7758):641-648. PMID 31142853",
+  "S22": "Wu Y, Li Y, Zheng Q, Li L. The Efficacy of Probiotics, Prebiotics, Synbiotics, and Fecal Microbiota Transplantation in Irritable Bowel Syndrome: A Systematic Review and Network Meta-Analysis. Nutrients. 2024;16(13):2114. PMID 38999862",
+  "S23": "Szajewska H, et al. Antibiotic-perturbed microbiota and the role of probiotics. Nat Rev Gastroenterol Hepatol. 2025;22(3):155-172. PMID 39663462",
+  "S5": "Koh A, De Vadder F, Kovatcheva-Datchary P, Bäckhed F. From Dietary Fiber to Host Physiology: Short-Chain Fatty Acids as Key Bacterial Metabolites. Cell. 2016;165(6):1332-1345. PMID 27259147",
+  "S7": "David LA, et al. Diet rapidly and reproducibly alters the human gut microbiome. Nature. 2014;505(7484):559-63. PMID 24336217",
+  "S1": "Human Microbiome Project Consortium. Structure, function and diversity of the healthy human microbiome. Nature. 2012;486(7402):207-14. PMID 22699609",
+  "S20": "Bergström JH, et al. Gram-positive bacteria are held at a distance in the colon mucus by the lectin-like protein ZG16. Proc Natl Acad Sci U S A. 2016;113(48):13833-8. PMID 27849619"
+ },
+ "references_note": "全部 6 条经 NCBI E-utilities esummary 逐条核对原文（2026-10-31，策划师）。S19 为 iHMP 项目总述论文（人群纵向队列），『多样性=恢复力』的因果表述在卡审时收 boundary。",
+ "ops_note": "v2 修正：泵分配挂点从 0205/0206 之间移到 0206 之后（消 4 连跑），ra/rb 直连 0210；0506r 台词补到 45 字线以上。",
+ "stage_fields": "v1",
+ "meta": {
+  "chapter": 3,
+  "expected_minutes": 15,
+  "audience": "18-35 岁公众",
+  "pov": "v2 微观视角：玩家=丁丁，全程不切人类视角；人类只以天象/天灾出现，无台词。",
+  "stats_note": "洪水复盘用 diversity/recovery 两项内部量，结局判定沿用既有公式，不新增全局数值键。",
+  "mechanism_chain": "本章机制主链：抗生素样冲击（洪水）→ 菌群多样性下降 → 恢复不完全且个体化 → 稳态重建（自愈/带伤/外源依赖三结局）。复述检查：q9 就医红线。",
+  "evidence_rule": "本章引用动物实验的台词必须标「动物实验」；S15 为小鼠研究（昼夜节律），卡片已标注；人群证据以相关性为主，不得写成因果。",
+  "disclaimer": "本作是科普作品，不构成医疗建议。持续腹痛、便血、体重下降、持续发热等症状请及时就医。"
+ }
+}

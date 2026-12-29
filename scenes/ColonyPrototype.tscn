@@ -1,0 +1,249 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/colony/colony_prototype.gd" id="1_colony"]
+[ext_resource type="Texture2D" path="res://assets/ui/colony/colony_plate_1920.png" id="2_plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/colony/bench_ledge.png" id="3_bench"]
+[ext_resource type="Texture2D" path="res://assets/ui/colony/log_sheet.png" id="4_logsheet"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSerifSC-Bold.otf" id="5_serif"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansSC-Regular.otf" id="6_sans"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansSC-Bold.otf" id="7_sansbold"]
+[ext_resource type="Texture2D" path="res://assets/ui/colony/vat_lamp.png" id="8_vat"]
+
+[node name="ColonyPrototype" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_colony")
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_plate")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BenchLedge" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 486.0
+mouse_filter = 2
+texture = ExtResource("3_bench")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="VatLamp" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 866.6667
+offset_top = 560.0
+offset_right = 1200.0
+offset_bottom = 666.6667
+mouse_filter = 2
+texture = ExtResource("8_vat")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="LogSheet" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 74.6667
+offset_top = 437.3333
+offset_right = 845.3333
+offset_bottom = 557.3333
+mouse_filter = 2
+texture = ExtResource("4_logsheet")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TopBar" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.6666667, 0.6666667)
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 84.0
+offset_right = 440.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(0.960784, 0.921569, 0.847059, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.086275, 0.031373, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_serif")
+theme_override_font_sizes/font_size = 40
+text = "菌群构筑"
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 96.0
+offset_right = 958.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.94902, 0.905882, 0.811765, 1)
+theme_override_colors/font_outline_color = Color(0.023529, 0.047059, 0.078431, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_sansbold")
+theme_override_font_sizes/font_size = 24
+text = "第 1 / 8 回合"
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 982.0
+offset_top = 96.0
+offset_right = 1132.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.54902, 0.886275, 0.941176, 1)
+theme_override_colors/font_outline_color = Color(0.023529, 0.047059, 0.078431, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_sansbold")
+theme_override_font_sizes/font_size = 24
+text = "分数 0"
+vertical_alignment = 1
+
+[node name="BarrierLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 1156.0
+offset_top = 96.0
+offset_right = 1326.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.839216, 0.92549, 0.517647, 1)
+theme_override_colors/font_outline_color = Color(0.023529, 0.047059, 0.078431, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_sansbold")
+theme_override_font_sizes/font_size = 24
+text = "屏障 40"
+vertical_alignment = 1
+
+[node name="ScaleBtn" type="Button" parent="TopBar"]
+layout_mode = 0
+offset_left = 1372.0
+offset_top = 88.0
+offset_right = 1572.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 17
+text = "尺度：菌"
+
+[node name="BackBtn" type="Button" parent="TopBar"]
+layout_mode = 0
+offset_left = 1600.0
+offset_top = 88.0
+offset_right = 1780.0
+offset_bottom = 144.0
+theme_override_font_sizes/font_size = 17
+text = "回标题"
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.6666667, 0.6666667)
+mouse_filter = 1
+
+[node name="VBox" type="Control" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PoolLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 168.0
+offset_right = 1800.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(0.94902, 0.905882, 0.811765, 1)
+theme_override_colors/font_outline_color = Color(0.023529, 0.047059, 0.078431, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_sansbold")
+theme_override_font_sizes/font_size = 24
+text = "乙酸 0 · 丁酸 0 · 通用底物 0 · 黏液 0"
+vertical_alignment = 1
+
+[node name="SharesLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 208.0
+offset_right = 1800.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.768627, 0.721569, 0.596078, 1)
+theme_override_colors/font_outline_color = Color(0.023529, 0.047059, 0.078431, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_sans")
+theme_override_font_sizes/font_size = 19
+text = "菌群配比："
+vertical_alignment = 1
+
+[node name="Hand" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 330.0
+offset_right = 1800.0
+offset_bottom = 600.0
+mouse_filter = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="EvictRow" type="HBoxContainer" parent="Panel/VBox"]
+visible = false
+layout_mode = 0
+offset_left = 120.0
+offset_top = 612.0
+offset_right = 1800.0
+offset_bottom = 668.0
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LogLabel" type="RichTextLabel" parent="Panel/VBox"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 664.0
+offset_right = 1260.0
+offset_bottom = 828.0
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = false
+scroll_active = true
+theme_override_colors/default_color = Color(0.913725, 0.870588, 0.776471, 0.92)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("6_sans")
+theme_override_font_sizes/normal_font_size = 20
+
+[node name="HintLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 0
+offset_left = 1380.0
+offset_top = 664.0
+offset_right = 1800.0
+offset_bottom = 834.0
+theme_override_colors/font_color = Color(0.909804, 0.862745, 0.752941, 1)
+theme_override_colors/font_outline_color = Color(0.023529, 0.047059, 0.078431, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_sans")
+theme_override_font_sizes/font_size = 19
+text = "本回合已打 0 / 2 张；上家产物能接上会触发「生态连锁」"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SettleBtn" type="Button" parent="Panel/VBox"]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 878.0
+offset_right = 1190.0
+offset_bottom = 978.0
+text = "落刀 · 结算这一回合"

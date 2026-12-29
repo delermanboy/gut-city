@@ -1,0 +1,9 @@
+{
+  "id": "trial_v1",
+  "title": "3 分钟体验 · 油雨一夜",
+  "start_node": "c1_0104",
+  "gameplay_return_override": "c1_0300",
+  "end_node": "c1_0311",
+  "end_card": "S5",
+  "note": "体验包：复述检查 → 底物投放 → 菌城变化 → 复述复盘 → S5 科普卡。节点 id 全部复用 chapter1.json，数据零新增。"
+}

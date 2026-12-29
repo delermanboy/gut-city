@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene/p0_prologue.gd" id="1_p0"]
+
+[node name="CutP0Prologue" type="CanvasLayer"]
+process_mode = 3
+layer = 64
+script = ExtResource("1_p0")
+base_tex = "res://assets/art/bg/prologue_night_silhouette_v3.png"
+weather_mode = "rain_stop"
+weather_intensity = 0.35
+total_seconds = 6.0
+push_from = 1.0
+push_to = 1.05
+pan_px = 0.0
+lift_px = 0.0
+shake_last = 0.0
+shake_px = 0.0
+fade_to_black = 0.0
+cross_to_tex = ""
+subtitle = "第一章 · 油雨"
+subtitle_at = 1.2
+subtitle_out_at = 4.6
+next_path = "res://scenes/Story.tscn"
+exit_duration = 0.35

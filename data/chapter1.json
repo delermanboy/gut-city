@@ -1,0 +1,1576 @@
+{
+ "id": "ch1",
+ "title": "第一章 油雨",
+ "version": "2.2",
+ "author": "策划师",
+ "start": "c1_0001",
+ "meta": {
+  "chapter": 1,
+  "expected_minutes": 13,
+  "pov": "v2 微观视角：玩家=丁丁（丁酸菌），全程不切人类视角；人类只以序章剪影与天象出现，无台词。",
+  "stats_note": "沿用 GameState 三项 balance/barrier/stress；玩法内部量（SCFA、多样性）不进全局。",
+  "evidence_rule": "引用动物实验的台词必须标「动物实验」；本章 6 张卡均为人体研究或综述。",
+  "disclaimer": "本作是科普作品，不构成医疗建议。持续腹痛、便血、体重下降等症状请及时就医。",
+  "mechanism_chain": "本章机制主链：膳食纤维 → 菌群发酵 → 乙酸/丙酸/丁酸 → 上皮细胞能量与黏液分泌 → 屏障变厚。复述检查改为连线（m1/m2）；油雨段加热点探索 h_oilrain。",
+  "interaction_note": "夜市（主线必经，非支线）+24 节点（热点/证据/配餐/连线/choice×3）；喂食时间改为真取舍（按班次投 or 夜里加投），S15 动物实验口径保留。"
+ },
+ "characters": {
+  "narrator": {
+   "name": "旁白",
+   "color": "neutral"
+  },
+  "dingding": {
+   "name": "丁丁",
+   "color": "green",
+   "note": "玩家主控角色"
+  },
+  "shuangqi": {
+   "name": "双歧",
+   "color": "green"
+  },
+  "ani": {
+   "name": "阿拟",
+   "color": "cyan"
+  },
+  "daai": {
+   "name": "大埃",
+   "color": "cyan",
+   "note": "中性居民，禁止红橙有害色编码"
+  },
+  "patrol": {
+   "name": "巡逻队",
+   "color": "cyan"
+  }
+ },
+ "scenes": {
+  "human_world": "序章 人类世界（剪影）",
+  "micro_city": "菌城 全景",
+  "micro_wall": "城墙",
+  "micro_ferment": "发酵区",
+  "micro_plaza": "发酵广场"
+ },
+ "nodes": {
+  "c1_0001": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "human_world",
+   "text": "凌晨的屏幕光，落在一页改了七版的方案上。没有台词，只有键盘声。",
+   "next": "c1_0002",
+   "scene_kind": "reality"
+  },
+  "c1_0002": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "human_world",
+   "text": "手指在屏幕上点了两下，管腔深处的乌云开始聚拢。镜头坠进黑暗——你在城墙下醒来。",
+   "next": "c1_0101",
+   "scene_kind": "reality"
+  },
+  "c1_0101": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "喂——别愣着。雨要来了，先把名字报了：你是谁？",
+   "choices": [
+    {
+     "text": "丁丁，修墙的。",
+     "next": "c1_0102"
+    },
+    {
+     "text": "刚醒过来的一个意识。",
+     "next": "c1_0102"
+    },
+    {
+     "text": "……不知道。",
+     "next": "c1_0102"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0102": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "行，那就叫丁丁。我靠丁酸吃饭，这座城的屏障，归我修。",
+   "next": "c1_0104",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": true
+  },
+  "c1_0104": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "双歧在喊酸不够。她管发酵，阿拟管拆大分子——我们仨，是一条发酵流水线。",
+   "science_card": "S5",
+   "next": "c1_0107",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": false
+  },
+  "c1_0107": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "看好了：城墙不是砖，是黏液；地面是上皮细胞，头顶的天叫管腔。这城的活法是一条链——等下你来连。",
+   "science_card": "S5",
+   "next": "c1_0109",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": false
+  },
+  "c1_0109": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "action": "match",
+   "match_id": "m1",
+   "text": "考考你——这条链，到底是什么顺序？",
+   "fallback_choices": [
+    {
+     "text": "纤维 → 发酵 → 短链脂肪酸 → 喂上皮 → 黏液变厚。",
+     "next": "c1_0110"
+    },
+    {
+     "text": "纤维 → 通便 → 完事。",
+     "next": "c1_0111"
+    },
+    {
+     "text": "酸 → 纤维 → 墙？",
+     "next": "c1_0111"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r01",
+   "speech_run_start": false
+  },
+  "c1_0110": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "一字不差。这套发酵昼夜不停，是全城的地基。",
+   "science_card": "S5",
+   "next": "c1_0112",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0111": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "顺序反了，重背：纤维喂我们，我们产的酸喂上皮。通便只是捎带的事。",
+   "science_card": "S5",
+   "next": "c1_0112",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0112": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_ferment",
+   "text": "发酵区开张了。今晚的底物，你来分。",
+   "next": "c1_0200",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0200": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "scene": "micro_ferment",
+   "action": "gameplay",
+   "gameplay_id": "meal_plan_intro",
+   "return_node": "c1_0201",
+   "text": "【底物投放】3 回合，每回合投 2 份。纤维拖进发酵区产酸；油滴和糖浆，拖哪儿都没好下场。",
+   "next": "c1_0201",
+   "scene_kind": "micro"
+  },
+  "c1_0201": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "酸来了，上皮吃得欢——墙都能听见它们咽东西。乙酸管够，pH 稳住了。",
+   "science_card": "S5",
+   "next": "c1_0203",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0203": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "text": "底物杂，吃饭的嘴就杂。记住手感：发酵进、短链脂肪酸出、墙变厚。油雨下来你就知道差别了。",
+   "science_card": "S5",
+   "next": "c1_0300",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0300": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "雨来了——不对，天上落的不是底物，是油。油滴砸进水里，铺开一层亮膜，把底物和上皮隔开。",
+   "science_card": "S5",
+   "next": "c1_0302",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r02",
+   "speech_run_start": true
+  },
+  "c1_0302": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "action": "hotspot",
+   "hotspot_id": "h_oilrain",
+   "text": "全城都在变样。点开那些不对劲的地方——黏液、油膜、糖浆。",
+   "fallback_choices": [
+    {
+     "text": "（环视全城后，回到城墙下）",
+     "next": "c1_0304"
+    }
+   ],
+   "pose": "command",
+   "scene_kind": "micro",
+   "speech_run": "r02",
+   "speech_run_start": false
+  },
+  "c1_0304": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "都让让！糖不用发酵我就能直接吃——该我出场了！我叫大埃，厌氧界的机会主义者，这叫顺应天时！",
+   "next": "c1_0308",
+   "scene_kind": "micro"
+  },
+  "c1_0308": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "他能顶一阵，但城里不能只剩他——菌群多样性一掉，下一场灾没人接得住。更糟的是：油占着位置，纤维进不来。",
+   "science_card": "S7",
+   "next": "c1_0309",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0309": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_wall",
+   "text": "看墙——黏液在变薄，上皮饿了，黏蛋白停发了。看，渗出第一道水痕了。",
+   "science_card": "S5",
+   "next": "c1_0311",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0311": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "action": "match",
+   "match_id": "m2",
+   "text": "复盘——油雨真正坏在哪？把因果连起来。",
+   "fallback_choices": [
+    {
+     "text": "不是油有毒，是它挤掉了纤维的位置，断了产酸的源头。",
+     "next": "c1_0312"
+    },
+    {
+     "text": "油会把城墙直接腐蚀掉。",
+     "next": "c1_0311h"
+    },
+    {
+     "text": "都是大埃的错，他一多城就完。",
+     "next": "c1_0311h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0311h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "不是腐蚀，也不全怪大埃——是他挤掉了纤维的位子，断了产酸的源头。记住这条链。",
+   "science_card": "S7",
+   "next": "c1_0312",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r03",
+   "speech_run_start": true
+  },
+  "c1_0312": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "对。天灾不可怕，可怕的是它把口粮换成了没人能吃的。",
+   "science_card": "S7",
+   "next": "c1_2300",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r03",
+   "speech_run_start": false
+  },
+  "c1_0400": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_plaza",
+   "text": "雨停了，开大会！我大埃，科普五连，不服来辩！",
+   "science_card": "S3",
+   "choices": [
+    {
+     "text": "行，先让你吹。吹错一条，我纠一条。",
+     "next": "c1_0401"
+    },
+    {
+     "text": "不打断大会，挑最离谱的那条下手。",
+     "next": "c1_0401"
+    }
+   ],
+   "scene_kind": "micro"
+  },
+  "c1_0401": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "第一！我们菌比人类细胞多十倍！人类只是给我们打工的！",
+   "science_card": "S3",
+   "next": "c1_0402",
+   "scene_kind": "micro"
+  },
+  "c1_0402": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "……",
+   "choices": [
+    {
+     "text": "旧数字。2016 年重算过：约 3.8×10¹³ 个，和人体细胞同一量级——多，但没到十倍。",
+     "next": "c1_0403"
+    },
+    {
+     "text": "没错！人类就是给我们打工的。",
+     "next": "c1_0406"
+    },
+    {
+     "text": "吹吧，我们哪有那么多。",
+     "next": "c1_0406"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0403": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "……行，这题我记岔了。数量级差不多，打工的事再议。",
+   "science_card": "S3",
+   "next": "c1_0410",
+   "scene_kind": "micro"
+  },
+  "c1_0406": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "（提示）那个「十倍」是旧估算，2016 年有人把菌群的户口重算了一遍。",
+   "science_card": "S3",
+   "next": "c1_0402",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0410": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "第二！城里分好菌坏菌，把我这样的清光，城就安全了！",
+   "science_card": "S1",
+   "next": "c1_0411",
+   "scene_kind": "micro"
+  },
+  "c1_0411": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "……",
+   "choices": [
+    {
+     "text": "菌群没有标签，环境一变做的事就变。上个月堵东墙缺口的是谁？",
+     "next": "c1_0412"
+    },
+    {
+     "text": "对，你这样的就该清。",
+     "next": "c1_0415"
+    },
+    {
+     "text": "那……到底该用什么清？",
+     "next": "c1_0415"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r04",
+   "speech_run_start": false
+  },
+  "c1_0412": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "text": "我作证：堵缺口的就是他。菌群看行为，别贴标签。",
+   "science_card": "S1",
+   "next": "c1_0420",
+   "pose": "command",
+   "scene_kind": "micro"
+  },
+  "c1_0415": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）油雨里大埃做的事，和昨天是同一株菌吗？没有天生的好坏菌。",
+   "science_card": "S1",
+   "next": "c1_0411",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r04",
+   "speech_run_start": true
+  },
+  "c1_0420": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "第三！纤维就是通便的菜渣，别的没用！",
+   "science_card": "S5",
+   "next": "c1_0421",
+   "scene_kind": "micro"
+  },
+  "c1_0421": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "……",
+   "choices": [
+    {
+     "text": "纤维发酵成短链脂肪酸，是上皮的主粮。它断了粮，墙就薄。",
+     "next": "c1_0422"
+    },
+    {
+     "text": "对，通完便就没用了。",
+     "next": "c1_0425"
+    },
+    {
+     "text": "菜渣就是菜渣。",
+     "next": "c1_0425"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r05",
+   "speech_run_start": false
+  },
+  "c1_0422": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "酸是上皮的工资。工资一停，黏液就停发——你刚才亲手投的料，忘啦？",
+   "science_card": "S5",
+   "next": "c1_0430",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0425": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）今晚谁在吃酸？墙上的黏液是谁吐出来的？",
+   "science_card": "S5",
+   "next": "c1_0421",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r05",
+   "speech_run_start": true
+  },
+  "c1_0430": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "第四！菌群出生就定死了，油雨旱灾都改不了！",
+   "science_card": "S7",
+   "next": "c1_0431",
+   "scene_kind": "micro"
+  },
+  "c1_0431": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "……",
+   "choices": [
+    {
+     "text": "几天就能改一遍。油雨才三天，城里菌群的名单已经换了。",
+     "next": "c1_0432"
+    },
+    {
+     "text": "对，天生什么就是什么。",
+     "next": "c1_0435"
+    },
+    {
+     "text": "改不了……那不是绝望了？",
+     "next": "c1_0435"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r06",
+   "speech_run_start": false
+  },
+  "c1_0432": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "text": "我这周拆的分子种类，和上周完全两样。名单天天在换。",
+   "science_card": "S7",
+   "next": "c1_0440",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0435": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）这三天，城里的菌群名单变过吗？谁来了，谁走了？",
+   "science_card": "S7",
+   "next": "c1_0431",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r06",
+   "speech_run_start": true
+  },
+  "c1_0440": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "最后一条！我们只管消化，管不到别处！",
+   "science_card": "S11",
+   "next": "c1_0441",
+   "scene_kind": "micro"
+  },
+  "c1_0441": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "……",
+   "choices": [
+    {
+     "text": "发酵的酸进了血，免疫和神经都认得它——这座城和全身是通的。",
+     "next": "c1_0442"
+    },
+    {
+     "text": "对，出了肠子没人理我们。",
+     "next": "c1_0445"
+    },
+    {
+     "text": "消化完就没我们的事了。",
+     "next": "c1_0445"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r07",
+   "speech_run_start": false
+  },
+  "c1_0442": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "乙酸、丙酸、丁酸，顺血流走。巡逻队练兵、天上的信号，都有它们一份。",
+   "science_card": "S11",
+   "next": "c1_0450",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0445": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "（提示）巡逻队为什么认得丁酸？血把什么带了过去？",
+   "science_card": "S11",
+   "next": "c1_0441",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r07",
+   "speech_run_start": true
+  },
+  "c1_0450": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "text": "行……今天算你们赢。但油雨再来，还得看我大埃——厌氧军团，随处安家！",
+   "next": "c1_0451",
+   "scene_kind": "micro"
+  },
+  "c1_0451": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "大埃服了，但油雨再来他还会冒头。菌群多一种能干活的，就多一分活路。",
+   "science_card": "S7",
+   "choices": [
+    {
+     "text": "记住了：多一种能干活的菌，多一分活路。",
+     "next": "c1_0460"
+    },
+    {
+     "text": "先别背结论，看东墙什么情况。",
+     "next": "c1_0460"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0460": {
+   "speaker": "巡逻队",
+   "speaker_id": "patrol",
+   "scene": "micro_wall",
+   "text": "报告！黏液层厚度下降，东墙出现渗水！",
+   "next": "c1_0462",
+   "scene_kind": "micro"
+  },
+  "c1_0462": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_wall",
+   "text": "乌云又聚了。这次的雨可能是油，也可能是粮。今晚的酸只够补一半黏液——最后一点料，怎么用？",
+   "choices": [
+    {
+     "text": "全部存起来，天亮前把东墙补上。",
+     "effects": {
+      "stats": {
+       "barrier": 6,
+       "balance": -3
+      }
+     },
+     "flags": {
+      "last_use": "wall"
+     },
+     "next": "c1_0463"
+    },
+    {
+     "text": "分给居民先吃饱，墙明天再修。",
+     "effects": {
+      "stats": {
+       "balance": 6,
+       "barrier": -3
+      }
+     },
+     "flags": {
+      "last_use": "feed"
+     },
+     "next": "c1_0464"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0463": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "黏液补上最后一层，今晚漏不进来。代价是居民那份口粮省了——名单上少了几个名字。",
+   "science_card": "S5",
+   "next": "c1_0465",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r08",
+   "speech_run_start": true
+  },
+  "c1_0464": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "菌群吃饱，名单保住了。墙只补了一半——今晚巡逻队得多走几趟，先拿人顶着。",
+   "science_card": "S7",
+   "next": "c1_0465",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_0465": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "text": "上面的世界今晚吃了什么，明天的城就长什么样。我们管不了雨，只能管好发酵和这道屏障。",
+   "next": "c1_0467",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r08",
+   "speech_run_start": false
+  },
+  "c1_0467": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "text": "管腔深处，新的油雨正在聚集。上皮的夜，还没到头。",
+   "next": "c1_0499",
+   "scene_kind": "micro"
+  },
+  "c1_0499": {
+   "speaker": "系统",
+   "speaker_id": "narrator",
+   "action": "ending",
+   "ending_id": "ch1_end",
+   "text": "第一章 完",
+   "next": "",
+   "scene_kind": "micro"
+  },
+  "c1_2300": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_city",
+   "text": "油雨歇了口气。远处飘来一列没见过的底物拖影——焦香、甜味，还有一股烤过的纤维味，排着队进城。今晚上游开了「夜市」。",
+   "next": "c1_2301",
+   "scene_kind": "micro"
+  },
+  "c1_2301": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "夜市在城墙根下开张，油雨过后只剩这一条街还亮着。灾年里难得的多样性窗口——你先往哪儿走？",
+   "choices": [
+    {
+     "text": "挤到粮摊前，看看今年落下来的是什么。",
+     "next": "c1_2301a"
+    },
+    {
+     "text": "先绕到发酵厂那口锅边，听听火候。",
+     "next": "c1_2301b"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2302": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_plaza",
+   "text": "集市全景：淀粉街、蛋白巷、油巷、纤维巷，四条街的灯一起亮。油雨天里，这阵仗像灾年里开进城的粮队。",
+   "science_card": "S7",
+   "next": "c1_2303",
+   "scene_kind": "micro"
+  },
+  "c1_2303": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "action": "hotspot",
+   "hotspot_id": "h_nightmarket",
+   "text": "点开四块招牌，看看今晚都到了什么货。",
+   "fallback_choices": [
+    {
+     "text": "（逛完四条街，回到街口）",
+     "next": "c1_2304"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2304": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_plaza",
+   "text": "淀粉街——抗性淀粉要凉透了才拆得动，我们管这叫「剩饭的脾气」。双歧先到场，抢头一波。",
+   "science_card": "S5",
+   "next": "c1_2305",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2305": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "science_card": "S15",
+   "text": "烤串摊在试火候。菌群按班次上工——到点投，酶齐、发酵足；今晚客人多，等不等得起，你说了算。（动物实验）",
+   "choices": [
+    {
+     "text": "等到点再投。火候对，客人先等一会儿。",
+     "effects": {
+      "stats": {
+       "balance": 8,
+       "barrier": -2,
+       "stress": -6
+      }
+     },
+     "next": "c1_2305a"
+    },
+    {
+     "text": "先投一顿，把锅转起来，客人的夜宵不等。",
+     "effects": {
+      "stats": {
+       "barrier": 8,
+       "balance": -2,
+       "stress": 6
+      }
+     },
+     "next": "c1_2305h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2305h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "science_card": "S15",
+   "text": "锅转得快，墙今晚上厚一档——可菌群的钟被拨乱了，名单跟着晃，压力也上身。（动物实验）",
+   "next": "c1_2306",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2306": {
+   "speaker": "阿拟",
+   "speaker_id": "ani",
+   "scene": "micro_plaza",
+   "text": "蛋白巷——蛋白拆得慢，但顶饱。我们发酵它还会捎带点别的产物，味儿冲；产量守规矩，就没事。",
+   "science_card": "S6",
+   "next": "c1_2307",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2307": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_plaza",
+   "text": "油巷我包了——油不用发酵、我直接开工，这速度你们比得了吗！",
+   "choices": [
+    {
+     "text": "让他吃，看看油巷会变成什么样。",
+     "next": "c1_2308"
+    },
+    {
+     "text": "「一条街不能只有你一家在响。」",
+     "next": "c1_2307h"
+    }
+   ],
+   "scene_kind": "micro"
+  },
+  "c1_2307h": {
+   "speaker": "大埃",
+   "speaker_id": "daai",
+   "scene": "micro_plaza",
+   "text": "「速度就是道理！」——话是没错，可你看着吧，这条街最后只剩一种胃口。",
+   "next": "c1_2308",
+   "scene_kind": "micro"
+  },
+  "c1_2308": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "他吃得起劲，可油巷的灯只照着他一家——一条街只剩一种胃口，多样性就是在这种时候掉的。",
+   "science_card": "S4",
+   "next": "c1_2309",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2309": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_plaza",
+   "text": "纤维巷最暗、摊位最小——但整条发酵流水线的头一班就在这儿。谁家城墙厚，看的就是这一巷。",
+   "science_card": "S5",
+   "next": "c1_2310",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2310": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "action": "evidence",
+   "evidence_id": "q1",
+   "text": "夜市掌柜吵起来了：「高纤的人就是更健康」——这句话能不能推出「纤维喂饱上皮」？挑一张能支持结论的证词。",
+   "fallback_choices": [
+    {
+     "text": "干预研究：给志愿者加可发酵纤维，产酸上升、上皮状态同步改善。",
+     "next": "c1_2311"
+    },
+    {
+     "text": "横断面调查：高纤饮食习惯的人群整体更健康。",
+     "next": "c1_2310h"
+    },
+    {
+     "text": "培养皿实验：丁酸直接喂上皮细胞，细胞长势变好。",
+     "next": "c1_2310h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r09",
+   "speech_run_start": false
+  },
+  "c1_2310h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "那张证词不能支持结论：它只说两件事一起出现，没说谁导致谁——相关不等于因果。重挑。",
+   "next": "c1_2310",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r09",
+   "speech_run_start": true
+  },
+  "c1_2311": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "action": "gameplay",
+   "gameplay_id": "night_market_plate",
+   "text": "最后一摊是你自己的餐盘——把今晚的货配成一餐。目标：让至少三种不同的纤维上工。",
+   "fallback_choices": [
+    {
+     "text": "（配完一餐，收摊）",
+     "next": "c1_2312"
+    }
+   ],
+   "pose": "command",
+   "scene_kind": "micro"
+  },
+  "c1_2312": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_plaza",
+   "text": "收摊。今晚进城的新面孔，比油雨一个月落下来的都多——名单几天就换一遍，吃进去的种类就是名单。",
+   "science_card": "S7",
+   "next": "c1_2313",
+   "scene_kind": "micro"
+  },
+  "c1_2313": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_plaza",
+   "text": "灯要灭了。回城前把今晚记进城志——怎么记？",
+   "choices": [
+    {
+     "text": "记种类：今晚有几种货上了工。",
+     "next": "c1_2314"
+    },
+    {
+     "text": "记感觉：哪个摊最热闹。",
+     "next": "c1_2313h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2313h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "热闹不等于多样——油巷就挺热闹，可只有一种胃口在响。记种类，别记气氛。",
+   "science_card": "S4",
+   "next": "c1_2314",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2314": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_plaza",
+   "text": "灯灭，货队散进夜色。城墙方向，油雨还在下——但这回，粮仓里多了几张新面孔。",
+   "science_card": "S7",
+   "next": "c1_2315",
+   "scene_kind": "micro"
+  },
+  "c1_2315": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "货单记进城志——抗性淀粉、果胶、β-葡聚糖、粗纤维，四种纤维都上了工。这城长什么样，看它吃什么，不看祖上是谁。",
+   "science_card": "S9",
+   "next": "c1_2316",
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r10",
+   "speech_run_start": true
+  },
+  "c1_2316": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "action": "match",
+   "match_id": "m3",
+   "text": "复盘——把「一餐多样性」的因果连起来。",
+   "fallback_choices": [
+    {
+     "text": "一顿多样的夜宵 → 多种纤维上工 → 多种菌都有活干 → 名单变起来 → 下一场灾有人接。",
+     "next": "c1_2317"
+    },
+    {
+     "text": "油雨有毒 → 名单变了 → 多样性掉了。",
+     "next": "c1_2316h"
+    },
+    {
+     "text": "大埃太多 → 油巷独大 → 名单变起来。",
+     "next": "c1_2316h"
+    }
+   ],
+   "pose": "talk",
+   "scene_kind": "micro",
+   "speech_run": "r10",
+   "speech_run_start": false
+  },
+  "c1_2316h": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_city",
+   "text": "顺序反了——先有餐盘里的种类，才有名单上的种类。从今晚的餐盘开始重连。",
+   "next": "c1_2316",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2317": {
+   "speaker": "双歧",
+   "speaker_id": "shuangqi",
+   "scene": "micro_city",
+   "text": "记住了：灾年里最贵的东西不是某一种神粮，是「多种都能上工」的余地。",
+   "science_card": "S1",
+   "next": "c1_2318",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2318": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_wall",
+   "text": "夜市散了。城墙下，油膜还亮着——你回到队伍里，继续守墙。",
+   "next": "c1_0400",
+   "scene_kind": "micro"
+  },
+  "c1_2305a": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "science_card": "S15",
+   "text": "酶按班上工，底物一茬一茬进去——名单站得住，压力也降。今晚少开一炉，墙薄一档。（动物实验）",
+   "next": "c1_2306",
+   "pose": "talk",
+   "scene_kind": "micro"
+  },
+  "c1_2301a": {
+   "speaker": "旁白",
+   "speaker_id": "narrator",
+   "scene": "micro_plaza",
+   "text": "粮摊上摆着七八样：燕麦、豆子、粗粮、带皮的果子。摊主说今年雨多，粮少，样数倒没少。",
+   "next": "c1_2302",
+   "scene_kind": "micro"
+  },
+  "c1_2301b": {
+   "speaker": "丁丁",
+   "speaker_id": "dingding",
+   "scene": "micro_plaza",
+   "text": "锅底下火不旺，可酶是按点上工的——一茬一茬的底物进去，酸一滴一滴攒。慢，但没停。",
+   "next": "c1_2302",
+   "pose": "talk",
+   "scene_kind": "micro"
+  }
+ },
+ "gameplay": {
+  "meal_plan_intro": {
+   "type": "meal_plan",
+   "title": "底物投放 · 第一夜",
+   "intro": "天上的世界送下来什么，你就分什么。纤维喂发酵厂，油和糖只会喂肥一种居民。",
+   "rounds": 3,
+   "hand_size": 3,
+   "picks_per_round": 2,
+   "deck": [
+    "inulin",
+    "resistant_starch",
+    "pectin",
+    "beta_glucan",
+    "cellulose",
+    "oil_drop",
+    "syrup"
+   ],
+   "input_mode": "drag",
+   "drop_zones": [
+    {
+     "id": "ferment",
+     "label": "发酵区"
+    },
+    {
+     "id": "oil_tank",
+     "label": "油槽"
+    }
+   ],
+   "zone_effects": {
+    "ferment": {
+     "fiber": {
+      "effect": "normal"
+     },
+     "fat": {
+      "effect": "reject",
+      "note": "发酵厂不吃油，弹回"
+     },
+     "sugar": {
+      "effect": "reject",
+      "note": "发酵厂不吃糖，弹回"
+     }
+    },
+    "oil_tank": {
+     "fat": {
+      "effect": "daai_feast",
+      "note": "大埃乐开花，多样性下降"
+     },
+     "sugar": {
+      "effect": "daai_feast",
+      "note": "同上"
+     },
+     "fiber": {
+      "effect": "waste",
+      "note": "投错地方，浪费一份底物"
+     }
+    }
+   },
+   "rules": {
+    "scfa_per_fiber": 3,
+    "diversity_gain_per_distinct_fiber_source": 2,
+    "diversity_loss_per_fat_round": 3
+   },
+   "targets": {
+    "scfa_min": 24
+   },
+   "on_complete": {
+    "effects": {
+     "stats": {
+      "balance": 6,
+      "barrier": 5
+     }
+    }
+   },
+   "on_fail": {
+    "effects": {
+     "stats": {
+      "balance": -6,
+      "barrier": -4,
+      "stress": 3
+     }
+    },
+    "note": "不惩罚重开，只让代价可见"
+   },
+   "duplicate_in_hand": false,
+   "picks_by": "card_id",
+   "units": {
+    "fiber": "1 点 ≈ 2 g 膳食纤维",
+    "fat": "1 点 ≈ 5 g 脂肪",
+    "sugar": "1 点 ≈ 9 g 糖",
+    "note": "分值是游戏内相对值，不是营养标签；对外展示克数前须按《中国食物成分表》核对（待核实）。"
+   }
+  },
+  "food_cards": {
+   "inulin": {
+    "name": "果聚糖",
+    "fiber": 4,
+    "fat": 0,
+    "sugar": 0,
+    "tags": [
+     "fiber",
+     "soluble"
+    ],
+    "portion": "菊粉一小勺",
+    "note": "双歧的最爱"
+   },
+   "resistant_starch": {
+    "name": "抗性淀粉",
+    "fiber": 3,
+    "fat": 0,
+    "sugar": 0,
+    "tags": [
+     "fiber",
+     "starch"
+    ],
+    "portion": "放凉的杂粮饭 150 g"
+   },
+   "pectin": {
+    "name": "果胶",
+    "fiber": 3,
+    "fat": 0,
+    "sugar": 0,
+    "tags": [
+     "fiber",
+     "soluble"
+    ],
+    "portion": "带皮苹果 1 个"
+   },
+   "beta_glucan": {
+    "name": "β-葡聚糖",
+    "fiber": 2,
+    "fat": 0,
+    "sugar": 0,
+    "tags": [
+     "fiber",
+     "soluble"
+    ],
+    "portion": "燕麦 40 g"
+   },
+   "cellulose": {
+    "name": "粗纤维",
+    "fiber": 2,
+    "fat": 0,
+    "sugar": 0,
+    "tags": [
+     "fiber",
+     "insoluble"
+    ],
+    "portion": "全麦麸皮一小把"
+   },
+   "oil_drop": {
+    "name": "油滴",
+    "fiber": 0,
+    "fat": 4,
+    "sugar": 0,
+    "tags": [
+     "fat"
+    ],
+    "portion": "外卖浮油一勺",
+    "note": "油雨天象的落物，谁也拆不动"
+   },
+   "syrup": {
+    "name": "糖浆",
+    "fiber": 0,
+    "fat": 0,
+    "sugar": 4,
+    "tags": [
+     "sugar"
+    ],
+    "portion": "含糖饮料 330 ml",
+    "note": "只喂得起一种居民"
+   }
+  },
+  "matches": {
+   "m1": {
+    "title": "发酵流水线的顺序",
+    "items": [
+     "纤维（膳食纤维）",
+     "菌群发酵",
+     "短链脂肪酸",
+     "喂上皮细胞",
+     "黏液变厚"
+    ],
+    "hint": "从天上掉的粮开始，一步接一步，到墙变厚为止。",
+    "on_done": "c1_0110",
+    "on_fail_hint": "顺序反了，重连：谁喂我们，我们喂谁。"
+   },
+   "m2": {
+    "title": "油雨的因果链",
+    "items": [
+     "油膜铺开",
+     "纤维进不来",
+     "发酵停",
+     "酸变少",
+     "黏液变薄"
+    ],
+    "hint": "不是油有毒——是它挤掉了谁的位子？",
+    "on_done": "c1_0312",
+    "on_fail_hint": "链条断在最前面：油占位，纤维断供。"
+   },
+   "m3": {
+    "title": "夜市的因果链",
+    "items": [
+     "一顿多样的夜宵",
+     "多种纤维上工",
+     "多种菌都有活干",
+     "菌群名单变起来",
+     "下一场灾有人接得住"
+    ],
+    "hint": "从今晚的餐盘开始，到下一场灾为止。",
+    "on_done": "c1_2317",
+    "on_fail_hint": "顺序断在最前面：先有餐盘里的种类，才有名单上的种类。"
+   }
+  },
+  "hotspots": {
+   "h_oilrain": {
+    "scene": "micro_city",
+    "weather": "oil_rain",
+    "required": 3,
+    "on_done": "c1_0304",
+    "points": [
+     {
+      "id": "oil_film",
+      "label": "油膜",
+      "x": 0.3,
+      "y": 0.45,
+      "r": 0.06,
+      "text": "阿拟：油脂我拆不动——我的酶没有能咬住它的口。"
+     },
+     {
+      "id": "syrup_street",
+      "label": "糖浆街",
+      "x": 0.72,
+      "y": 0.6,
+      "r": 0.06,
+      "text": "双歧：糖浆黏住了半条街。能吃，但只喂得起一种居民。"
+     },
+     {
+      "id": "wall_thin",
+      "label": "变薄的墙",
+      "x": 0.5,
+      "y": 0.25,
+      "r": 0.06,
+      "text": "丁丁：黏液层开始变薄，上皮要挨饿了。"
+     }
+    ]
+   },
+   "h_nightmarket": {
+    "scene": "micro_plaza",
+    "weather": "oil_rain",
+    "required": 4,
+    "on_done": "c1_2304",
+    "points": [
+     {
+      "id": "starch_street",
+      "label": "淀粉街",
+      "x": 0.2,
+      "y": 0.35,
+      "r": 0.06,
+      "text": "双歧：抗性淀粉要凉透了才好拆——剩饭有剩饭的脾气。"
+     },
+     {
+      "id": "protein_alley",
+      "label": "蛋白巷",
+      "x": 0.45,
+      "y": 0.6,
+      "r": 0.06,
+      "text": "阿拟：蛋白拆得慢，但顶饱，发酵时味儿冲，产量守规矩。"
+     },
+     {
+      "id": "oil_alley",
+      "label": "油巷",
+      "x": 0.75,
+      "y": 0.4,
+      "r": 0.06,
+      "text": "大埃：这条街我包了——油不用发酵，我直接吃！"
+     },
+     {
+      "id": "fiber_alley",
+      "label": "纤维巷",
+      "x": 0.55,
+      "y": 0.2,
+      "r": 0.06,
+      "text": "丁丁：最暗的一条街——但整条发酵流水线的头一班在这儿。"
+     }
+    ]
+   }
+  },
+  "night_market_plate": {
+   "type": "meal_plan",
+   "title": "夜市配餐",
+   "intro": "把今晚的货配成一餐：让至少三种不同的纤维上工。油和糖会挤位置。",
+   "rounds": 1,
+   "hand_size": 6,
+   "picks_per_round": 4,
+   "deck": [
+    "inulin",
+    "resistant_starch",
+    "pectin",
+    "beta_glucan",
+    "cellulose",
+    "oil_drop",
+    "syrup"
+   ],
+   "input_mode": "drag",
+   "drop_zones": [
+    {
+     "id": "ferment",
+     "label": "发酵区"
+    },
+    {
+     "id": "oil_tank",
+     "label": "油槽"
+    }
+   ],
+   "zone_effects": {
+    "ferment": {
+     "fiber": {
+      "effect": "normal"
+     },
+     "fat": {
+      "effect": "reject",
+      "note": "发酵厂不吃油，弹回"
+     },
+     "sugar": {
+      "effect": "reject",
+      "note": "发酵厂不吃糖，弹回"
+     }
+    },
+    "oil_tank": {
+     "fat": {
+      "effect": "daai_feast",
+      "note": "大埃乐开花，多样性下降"
+     },
+     "sugar": {
+      "effect": "daai_feast",
+      "note": "同上"
+     },
+     "fiber": {
+      "effect": "waste",
+      "note": "投错地方，浪费一份底物"
+     }
+    }
+   },
+   "rules": {
+    "scfa_per_fiber": 3,
+    "diversity_gain_per_distinct_fiber_source": 2,
+    "diversity_loss_per_fat_round": 3
+   },
+   "targets": {
+    "scfa_min": 10,
+    "diversity_min": 6
+   },
+   "on_complete": {
+    "effects": {
+     "stats": {
+      "balance": 3,
+      "barrier": 2
+     }
+    }
+   },
+   "on_fail": {
+    "effects": {
+     "stats": {
+      "balance": -3,
+      "barrier": -2,
+      "stress": 2
+     }
+    },
+    "note": "不惩罚重开，只让代价可见"
+   },
+   "duplicate_in_hand": false,
+   "picks_by": "card_id"
+  },
+  "evidence": {
+   "q1": {
+    "conclusion": "丁酸是结肠上皮的重要能量来源之一。",
+    "cards": [
+     {
+      "id": "q1_a",
+      "text": "干预研究：给志愿者加可发酵纤维，肠道产酸上升，上皮细胞状态同步改善。",
+      "kind": "support",
+      "is_correct": true,
+      "explain": "干预研究把「喂纤维」和「上皮受益」放进因果链验证——能支持结论（S5 综述）。"
+     },
+     {
+      "id": "q1_b",
+      "text": "横断面调查：高纤饮食习惯的人群整体更健康。",
+      "kind": "association",
+      "is_correct": false,
+      "explain": "健康人恰好高纤 ≠ 纤维导致健康——只是同行出现，不构成因果。"
+     },
+     {
+      "id": "q1_c",
+      "text": "培养皿实验：丁酸直接喂上皮细胞，细胞长势变好。",
+      "kind": "counter",
+      "is_correct": false,
+      "explain": "体外到体内隔着一条街：皿里的条件不能直接外推到人体肠道（这是边界，不是结论造假）。"
+     }
+    ],
+    "hint": "先问：这项研究动过手（干预），还是只在旁边看（观察）？"
+   }
+  }
+ },
+ "science_cards": {
+  "S3": {
+   "title": "我们和「上面」的细胞，谁更多？",
+   "text": "1970 年代的粗略估计说，人体细菌数量是自身细胞的十倍。2016 年重新估算：约 3.8×10¹³ 个细菌，与人体细胞数量处于同一量级。旧说法不是谣言，只是过时了。",
+   "evidence": "D",
+   "sources": [
+    "S3"
+   ],
+   "unlock_rebut": "rebut_1",
+   "type": "估算与模型（细胞/细菌数量重估，pubtype: Journal Article）",
+   "boundary": "数量级估算，不是精确计数；细菌多也不等于更重要。",
+   "oneline": "我们的数量和人家，是同一个量级。"
+  },
+  "S1": {
+   "title": "没有「标准菌群」，也没有天生坏菌",
+   "text": "健康人群之间的肠道菌群差异很大，不存在一份通用的「健康菌群名单」。同一种菌在不同环境里做的事也不同：机会主义者平时无害，生态一乱才失控。",
+   "evidence": "B",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "unlock_rebut": "rebut_2",
+   "type": "人体队列（多中心基线，n=242）",
+   "boundary": "人群差异大 ≠ 个体怎么都行；健康基线也不等于任何偏离都有害。",
+   "oneline": "名单没有标准答案，只有适不适合。"
+  },
+  "S7": {
+   "title": "名单几天就换一遍",
+   "text": "改变饮食结构后，菌群组成与功能在几天内就会变化，恢复原饮食后部分逆转。大规模研究还显示：环境因素对菌群的影响大于宿主遗传。",
+   "evidence": "B",
+   "sources": [
+    "S7",
+    "S9"
+   ],
+   "unlock_rebut": "rebut_3",
+   "type": "随机对照人体干预试验（pubtype: Clinical Trial）",
+   "boundary": "几天内的组成变化 ≠ 健康改善；恢复原饮食后部分会逆转。",
+   "oneline": "吃什么，名单就是什么——几天就换。"
+  },
+  "S5": {
+   "title": "发酵流水线：纤维 → 酸 → 上皮",
+   "text": "可发酵的膳食纤维被菌群发酵成短链脂肪酸（乙酸、丙酸、丁酸），是结肠上皮细胞的重要能源之一，也参与代谢调节。丁酸还与黏液分泌、屏障维持相关（机制证据见第二章卡）。",
+   "evidence": "D",
+   "sources": [
+    "S5",
+    "S6"
+   ],
+   "unlock_rebut": "rebut_4",
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "不能推出多吃纤维就能治好屏障疾病；机制综述不等于疗效证据。",
+   "oneline": "纤维喂菌、菌产酸、酸喂墙。"
+  },
+  "S11": {
+   "title": "城和全身是通的",
+   "text": "菌群的代谢产物会进入血液循环，参与免疫、代谢与神经系统的调节，这正是「肠-免疫轴」「肠-脑轴」被研究的原因。注意：相关机制多为动物实验证据，人体因果证据仍有限，不能据此自我诊断。",
+   "evidence": "D",
+   "sources": [
+    "S11",
+    "S13"
+   ],
+   "unlock_rebut": "rebut_5",
+   "animal_note": true,
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "相关与互作不等于菌群单向操控免疫；动物与人体证据强度不同。",
+   "oneline": "肠子不是孤岛，和全身通着。"
+  },
+  "S15": {
+   "title": "菌群也有作息表",
+   "text": "小鼠实验显示：菌群组成与功能随昼夜节律波动，打乱进食时间会打乱这种节律、影响代谢平衡。也就是说，吃什么重要，什么时候吃也有影响。（动物实验）",
+   "evidence": "C",
+   "sources": [
+    "S15"
+   ],
+   "animal_note": true,
+   "type": "动物实验（小鼠，pubtype: Journal Article）",
+   "boundary": "小鼠实验；人的作息影响仍需人体证据，也不等于熬夜必然致病。",
+   "oneline": "菌群也有作息表。（动物实验）"
+  },
+  "S4": {
+   "title": "机会主义菌",
+   "text": "机会主义者不是「坏菌」：平时和大家一起过日子，生态一乱才占上风。扰动之后扩张最快的往往就是这类菌——那是机会主义，不是邪恶。",
+   "evidence": "D",
+   "sources": [
+    "S4"
+   ],
+   "type": "横断面研究（22 份新测宏基因组 + 既有队列再分析）",
+   "boundary": "统计聚类出的格局，不是天生体质分类，不能拿来给人贴型。",
+   "oneline": "菌群有常见格局，但不是命定的类型。"
+  },
+  "S6": {
+   "title": "三大 SCFA 分工",
+   "text": "短链脂肪酸三兄弟各有岗位：乙酸常是其他菌的原料，丙酸多经肝脏参与代谢，丁酸是结肠上皮的主要能源之一。分工不同，不比高低。",
+   "evidence": "D",
+   "sources": [
+    "S6"
+   ],
+   "type": "叙述性综述（pubtype: Review）",
+   "boundary": "分工是功能倾向，不是每种菌只产一种酸。",
+   "oneline": "乙酸丙酸丁酸，各有各的活。"
+  },
+  "S9": {
+   "title": "环境大于遗传",
+   "text": "对菌群组成影响最大的不是基因，而是环境——尤其是饮食。同卵双胞胎的菌群差异，可以和普通人之间一样大。",
+   "evidence": "B",
+   "sources": [
+    "S9"
+   ],
+   "type": "大规模队列（双生子纵向，n≈1046）",
+   "boundary": "环境占比大 ≠ 基因无关；也不等于换个环境就能改命。",
+   "oneline": "比起遗传，日常环境更决定名单。"
+  }
+ },
+ "references": {
+  "S1": "Human Microbiome Project Consortium. Structure, function and diversity of the healthy human microbiome. Nature. 2012;486:207-214. PMID 22699609",
+  "S3": "Sender R, Fuchs S, Milo R. Revised Estimates for the Number of Human and Bacteria Cells in the Body. PLoS Biol. 2016;14:e1002533. PMID 27541692",
+  "S4": "Arumugam M, et al. Enterotypes of the human gut microbiome. Nature. 2011;473:174-180. PMID 21508958",
+  "S5": "Koh A, et al. From Dietary Fiber to Host Physiology: Short-Chain Fatty Acids as Key Bacterial Metabolites. Cell. 2016;165:1332-1345. PMID 27259147",
+  "S6": "Sonnenburg JL, Backhed F. Diet-microbiota interactions as moderators of human metabolism. Nature. 2016;535:56-64. PMID 27383980",
+  "S7": "David LA, et al. Diet rapidly and reproducibly alters the human gut microbiome. Nature. 2014;505:559-563. PMID 24336217",
+  "S9": "Rothschild D, et al. Environment dominates over host genetics in shaping human gut microbiota. Nature. 2018;555:210-215. PMID 29489753",
+  "S11": "Belkaid Y, Hand TW. Role of the microbiota in immunity and inflammation. Cell. 2014;157:121-141. PMID 24679531",
+  "S13": "Cryan JF, et al. The Microbiota-Gut-Brain Axis. Physiol Rev. 2019;99:1877-2013. PMID 31460832",
+  "S15": "Thaiss CA, et al. Transkingdom control of microbiota diurnal oscillations promotes metabolic homeostasis. Cell. 2014;159(3):514-529. PMID 25417104"
+ },
+ "stage_fields": "v1"
+}
