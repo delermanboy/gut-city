@@ -1,12 +1,22 @@
-# 菌邻城下
+<a href="https://delermanboy.github.io/gut-city/"><img width="100%" src="gallery/reel/cover.jpg" alt="菌邻城下"></a>
 
-**肠道微生态剧情游戏 · Godot 4.7 · 开发中**
+<p align="center"><a href="https://delermanboy.github.io/gut-city/"><img width="32.8%" src="gallery/reel/open.svg" alt="进入游戏展页"></a><a href="https://delermanboy.github.io/gut-city/reel/#demo"><img width="32.8%" src="gallery/reel/play.svg" alt="场景切换"></a><a href="https://delermanboy.github.io/gut-city/reel/#film"><img width="32.8%" src="gallery/reel/watch.svg" alt="预告 00:27"></a></p>
 
-[![菌城夜景、配餐与三桥调度的宣传片节选](gallery/teaser.gif)](https://delermanboy.github.io/gut-city/)
-
-**[下载 Windows x64 试玩版](https://github.com/delermanboy/gut-city/releases/download/v0.1.0-preview/GutCity-Windows-x64.zip)**　·　[在线播放 27 秒宣传片](https://delermanboy.github.io/gut-city/)　·　[版本说明与校验值](https://github.com/delermanboy/gut-city/releases/tag/v0.1.0-preview)
+**开发中　·　Godot 4.7**　 [下载 Windows x64 试玩版](https://github.com/delermanboy/gut-city/releases/download/v0.1.0-preview/GutCity-Windows-x64.zip)　 ·　 [版本说明与校验值](https://github.com/delermanboy/gut-city/releases/tag/v0.1.0-preview)
 
 你是丁丁，一株住在肠道里的丁酸菌。城里下起了油雨，手里只有三张食物牌。先投哪一张，才能让城里的灯继续亮着？
+
+## 油雨落下之前
+
+<a href="https://delermanboy.github.io/gut-city/reel/#demo"><img width="100%" src="gallery/reel/interaction.gif" alt="油雨落下之前"></a>
+
+[切换三幕游戏原画 ↗](https://delermanboy.github.io/gut-city/reel/#demo)　 ·　灯火、油雨与洪水，同一座菌城的三个时刻。
+
+## 一夜的选择
+
+<a href="https://delermanboy.github.io/gut-city/reel/#film"><img width="100%" src="gallery/reel/live.gif" alt="微城亮灯 · 油雨与配餐 · 城防与重建"></a>
+
+[播放 27 秒宣传片 ↗](https://delermanboy.github.io/gut-city/reel/#film)　 ·　 [下载原片](gallery/gut-city.mp4)
 
 ## 第一次进城
 
