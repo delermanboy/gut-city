@@ -1,6 +1,6 @@
 <a href="https://delermanboy.github.io/gut-city/"><img width="100%" src="gallery/reel/cover.jpg" alt="菌邻城下"></a>
 
-<p align="center"><a href="https://delermanboy.github.io/gut-city/"><img width="32.8%" src="gallery/reel/open.svg" alt="进入游戏展页"></a><a href="https://delermanboy.github.io/gut-city/reel/#demo"><img width="32.8%" src="gallery/reel/play.svg" alt="场景切换"></a><a href="https://delermanboy.github.io/gut-city/reel/#film"><img width="32.8%" src="gallery/reel/watch.svg" alt="预告 00:27"></a></p>
+<p align="center"><a href="https://delermanboy.github.io/gut-city/"><img width="32.8%" src="gallery/reel/open.svg" alt="进入游戏展页"></a><a href="https://delermanboy.github.io/gut-city/reel/#demo"><img width="32.8%" src="gallery/reel/play.svg" alt="场景切换"></a><a href="https://delermanboy.github.io/delermanboy/watch/gut-city/"><img width="32.8%" src="gallery/reel/watch.svg" alt="预告 00:27"></a></p>
 
 **开发中　·　Godot 4.7**　 [下载 Windows x64 试玩版](https://github.com/delermanboy/gut-city/releases/download/v0.1.0-preview/GutCity-Windows-x64.zip)　 ·　 [版本说明与校验值](https://github.com/delermanboy/gut-city/releases/tag/v0.1.0-preview)
 
@@ -59,3 +59,7 @@ godot --path .
 炎途有光 studio · [制作名单](data/credits.json) · [声音说明](data/credits.txt) · [字体许可](assets/fonts/OFL.txt)
 
 本仓库公开的是开发快照。游戏剧情、角色、美术和音频的权利归各自权利人所有。
+
+---
+
+<sub>[作品放映室](https://delermanboy.github.io/delermanboy/)　 /　 [全部 14 部短片](https://delermanboy.github.io/delermanboy/#works)　 ·　 接着看　[南医大江宁校区 ↗](https://delermanboy.github.io/delermanboy/watch/nmu/)</sub>
